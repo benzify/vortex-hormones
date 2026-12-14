@@ -1,0 +1,134 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ProviderCard from '../components/ProviderCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CareProcess from '../components/CareProcess.astro';
+import CTA from '../components/CTA.astro';
+import { site } from '../data/site';
+import { providers } from '../data/providers';
+
+const breadcrumb = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+    { '@type': 'ListItem', position: 2, name: 'Our Physicians', item: `${site.url}/our-physicians` },
+  ],
+};
+
+/* Only verified facts are emitted into Physician schema. */
+const providerSchema = providers.map((p) => ({
+  '@type': p.credential === 'MD' ? 'Physician' : 'Person',
+  '@id': `${site.url}/our-physicians#${p.slug}`,
+  name: `${p.name}, ${p.credential}`,
+  jobTitle: p.title,
+  description: p.bio,
+  worksFor: { '@id': `${site.url}/#clinic` },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    addressRegion: site.address.region,
+    postalCode: site.address.postal,
+    addressCountry: site.address.country,
+  },
+}));
+---
+
+<Base
+  title="Our Physicians | Vortex Hormones, Cumming GA"
+  description="Meet the Vortex Hormones clinical team — Kenneth Rice, MD and Bhavin Patel, PA — providing physician-directed hormone care in Cumming, Georgia."
+  path="/our-physicians"
+  schema={[breadcrumb, ...providerSchema]}
+>
+  <PageHero
+    video="our-physicians"
+    eyebrow="Our clinical team"
+    title="Care someone is"
+    accent="accountable for."
+    lead="Vortex is physician-directed. You will know who is reviewing your laboratory results, who is making the treatment decisions, and who to call when something changes."
+  >
+    <div class="vx-phero__actions">
+      <a class="vx-btn vx-btn--gold" href={site.cta.primary.href}>Book a Consultation</a>
+      <a class="vx-btn vx-btn--ghost" href={site.phone.href}>Call {site.phone.display}</a>
+    </div>
+  </PageHero>
+
+  <section class="vx-section" aria-labelledby="team-title">
+    <div class="vx-container">
+      <SectionHeading id="team-title"
+        eyebrow="The people"
+        title="Who you will be working with."
+        lead="Two clinicians, both practising here in Cumming."
+      />
+
+      <div class="vx-team">
+        {
+          providers.map((p, i) => (
+            <div data-reveal style={`--reveal-delay:${i * 100}ms`}>
+              <ProviderCard provider={p} full />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="vx-section on-dark vx-phil" aria-labelledby="phil-title">
+    <div class="vx-aura" aria-hidden="true"></div>
+    <div class="vx-narrow vx-phil__inner">
+      <p class="vx-eyebrow">How we practise</p>
+      <h2 class="vx-h2 vx-phil__title" id="phil-title">Evaluate first. Then decide.</h2>
+      <p class="vx-phil__text">
+        The pattern in this industry is familiar: a short online questionnaire, an automatic
+        prescription, a monthly shipment, and nobody looking at whether it is working. Vortex is
+        built the other way around. Treatment follows laboratory data and a clinician&rsquo;s
+        evaluation, and follow-up testing is part of the plan rather than an upsell.
+      </p>
+      <p class="vx-phil__text">
+        Sometimes the honest answer is that hormone therapy is not what you need — that your symptoms
+        point somewhere else, or that treatment carries risks that outweigh the benefit for someone
+        with your history. You will hear that from us if it is true.
+      </p>
+    </div>
+  </section>
+
+  <CareProcess />
+  <CTA
+    eyebrow="Meet your clinician"
+    title="Book a consultation."
+    body="A first visit is a conversation about what you are experiencing, what your history is, and what testing would tell us."
+  />
+</Base>
+
+<style>
+  .vx-phero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+  .vx-team {
+    display: grid;
+    gap: 1.75rem;
+    margin-top: 3rem;
+  }
+
+  .vx-phil {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-midnight-900);
+  }
+  .vx-phil__inner {
+    position: relative;
+    z-index: 1;
+  }
+  .vx-phil__title {
+    margin: 1.25rem 0 0;
+  }
+  .vx-phil__text {
+    margin: 1.5rem 0 0;
+    color: color-mix(in srgb, var(--color-ivory) 80%, transparent);
+    line-height: 1.8;
+  }
+</style>

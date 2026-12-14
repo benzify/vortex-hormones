@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site, footerNav } from '../data/site';
+---
+
+<Base
+  title="Page Not Found | Vortex Hormones"
+  description="The page you were looking for could not be found. Explore hormone care for men and women at Vortex Hormones in Cumming, GA."
+  path="/404"
+  noindex
+>
+  <PageHero
+    eyebrow="404"
+    title="That page"
+    accent="isn't here."
+    lead="The link may be out of date, or the address may have a typo in it. Here is where most people are heading."
+  >
+    <div class="vx-phero__actions">
+      <a class="vx-btn vx-btn--gold" href="/">Back to home</a>
+      <a class="vx-btn vx-btn--ghost" href={site.phone.href}>Call {site.phone.display}</a>
+    </div>
+  </PageHero>
+
+  <section class="vx-section" aria-labelledby="notfound-title">
+    <div class="vx-container">
+      <h2 class="vx-h2" id="notfound-title">Popular pages</h2>
+      <ul class="vx-404__list">
+        {
+          [...footerNav.care, ...footerNav.practice].map((l) => (
+            <li>
+              <a href={l.href}>{l.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .vx-phero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+  .vx-404__list {
+    list-style: none;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .vx-404__list a {
+    display: block;
+    padding: 1.05rem 1.35rem;
+    background: #fff;
+    border: 1px solid color-mix(in srgb, var(--color-ink) 11%, transparent);
+    border-radius: var(--vx-radius);
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+    color: var(--color-ink);
+    text-decoration: none;
+    transition: border-color var(--vx-dur) var(--vx-ease);
+  }
+  .vx-404__list a:hover {
+    border-color: color-mix(in srgb, var(--color-gold-500) 55%, transparent);
+    color: var(--color-gold-900);
+  }
+  @media (min-width: 700px) {
+    .vx-404__list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1040px) {
+    .vx-404__list {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

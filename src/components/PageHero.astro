@@ -1,0 +1,72 @@
+---
+import HeroVideo from './HeroVideo.astro';
+import { heroVideosEnabled } from '../data/site';
+
+export interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  /** Optional emphasised fragment rendered in gold on its own line. */
+  accent?: string;
+  /** Hero background video slug (see scripts/hero-videos.py). Omit for none. */
+  video?: string;
+}
+const { eyebrow, title, lead, accent, video } = Astro.props;
+
+// `heroVideosEnabled` is the site-wide master switch; the per-page prop is
+// kept so nothing has to be rewired when videos are turned back on.
+const showVideo = heroVideosEnabled && Boolean(video);
+---
+
+<section class={`vx-phero on-dark${showVideo ? ' vx-phero--video' : ''}`}>
+  {showVideo ? <HeroVideo slug={video!} /> : <div class="vx-aura" aria-hidden="true" />}
+  <div class="vx-container vx-phero__inner">
+    {eyebrow && <p class="vx-eyebrow">{eyebrow}</p>}
+    <h1 class="vx-phero__title">
+      {title}
+      {accent && <><br /><em>{accent}</em></>}
+    </h1>
+    {lead && <p class="vx-lead vx-phero__lead">{lead}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .vx-phero {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-midnight-800);
+    padding-block: clamp(3.5rem, 7vw, 6.5rem);
+  }
+  /* Video heroes get more height so the footage has room to read as footage
+     rather than as a strip behind the headline. */
+  .vx-phero--video {
+    padding-block: clamp(5rem, 11vw, 9rem);
+    background: var(--color-midnight-900);
+  }
+  /* Sit above the video's scrim (z-index 2 inside HeroVideo). */
+  .vx-phero--video .vx-phero__inner {
+    z-index: 3;
+  }
+  .vx-phero__inner {
+    position: relative;
+    z-index: 1;
+    max-width: min(1200px, 92vw);
+  }
+  .vx-phero__title {
+    font-size: clamp(2.3rem, 4.8vw, 3.9rem);
+    margin: 1.25rem 0 0;
+    max-width: 20ch;
+  }
+  .vx-phero__title em {
+    font-style: normal;
+    background: linear-gradient(100deg, var(--color-gold-200), var(--color-gold-500) 50%, var(--color-gold-700));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .vx-phero__lead {
+    margin: 1.5rem 0 0;
+    max-width: 58ch;
+  }
+</style>

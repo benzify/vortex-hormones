@@ -1,0 +1,171 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CategoryDetail from '../components/CategoryDetail.astro';
+import SymptomGrid from '../components/SymptomGrid.astro';
+import TreatmentCard from '../components/TreatmentCard.astro';
+import CareProcess from '../components/CareProcess.astro';
+import PharmacyDifference from '../components/PharmacyDifference.astro';
+import CTA from '../components/CTA.astro';
+import { site } from '../data/site';
+import { menCategories, peptides, symptomsMen } from '../data/treatments';
+
+const breadcrumb = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+    { '@type': 'ListItem', position: 2, name: "Men's Hormone Care", item: `${site.url}/men` },
+  ],
+};
+---
+
+<Base
+  title="Men's Hormone Clinic & TRT in Cumming, GA | Vortex Hormones"
+  description="Testosterone evaluation, TRT, hormone optimization, medical weight management and peptide therapy for men in Cumming, GA. Physician-directed care with on-site pharmacy access."
+  path="/men"
+  schema={[breadcrumb]}
+>
+  <PageHero
+    video="men"
+    eyebrow="Men's hormone care"
+    title="Stop guessing about"
+    accent="how you feel."
+    lead="Low energy, poor recovery and changes in libido are common, and they are not something you have to accept as inevitable. Evaluation starts with laboratory data and a physician's review — not a questionnaire."
+  >
+    <div class="vx-phero__actions">
+      <a class="vx-btn vx-btn--gold" href={site.cta.primary.href}>Book Your Consultation</a>
+      <a class="vx-btn vx-btn--ghost" href={site.phone.href}>Call {site.phone.display}</a>
+    </div>
+  </PageHero>
+
+  <SymptomGrid
+    symptoms={symptomsMen}
+    eyebrow="What men tell us"
+    title="Does any of this sound familiar?"
+    lead="These are the changes men most often describe when they first call Vortex."
+    id="men-symptoms"
+  />
+
+  <section class="vx-section" id="programs" aria-labelledby="programs-title">
+    <div class="vx-container">
+      <SectionHeading id="programs-title"
+        eyebrow="Men's programs"
+        title="What we treat, and how."
+        lead="Each program begins with the same foundation: comprehensive testing, a physician's evaluation, and a plan built for you."
+      />
+      <div class="vx-programs">
+        <CategoryDetail categories={menCategories} />
+      </div>
+    </div>
+  </section>
+
+  <section class="vx-section on-dark vx-mpept" id="peptides" aria-labelledby="men-peptides-title">
+    <div class="vx-aura" aria-hidden="true"></div>
+    <div class="vx-container vx-mpept__inner">
+      <SectionHeading id="men-peptides-title"
+        eyebrow="Peptides &amp; cellular optimization"
+        title="Peptide therapies for men."
+        lead="Prescription therapies that may be considered as part of an individualized plan, following medical evaluation."
+        align="center"
+      />
+
+      <ul class="vx-mpept__grid">
+        {
+          peptides.map((p, i) => (
+            <li data-reveal style={`--reveal-delay:${i * 70}ms`}>
+              <TreatmentCard treatment={p} href="/peptides" />
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="vx-mpept__foot">
+        <a class="vx-btn vx-btn--gold" href="/peptides">More on peptide therapies</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="vx-section vx-longev" id="longevity" aria-labelledby="longevity-title">
+    <div class="vx-narrow">
+      <SectionHeading id="longevity-title"
+        eyebrow="Longevity &amp; wellness"
+        title="The long view."
+        lead="Hormones are one input into how you age. They are not the only one."
+      />
+      <p class="vx-longev__text">
+        Cardiometabolic risk, body composition, sleep quality and inflammatory markers all shape how
+        the next twenty years go. Vortex reviews these alongside your hormone panel so treatment
+        decisions are made in context, and repeat testing tracks the direction you are heading rather
+        than a single snapshot. Recommendations are evidence-informed and practical. Individual
+        results vary.
+      </p>
+    </div>
+  </section>
+
+  <PharmacyDifference />
+  <CareProcess />
+  <CTA
+    eyebrow="Men's care"
+    title="Find out what's actually going on."
+    body="Book a consultation and start with real data. If treatment isn't appropriate for you, we will tell you that too."
+  />
+</Base>
+
+<style>
+  .vx-phero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+  .vx-programs {
+    margin-top: 3rem;
+  }
+
+  .vx-mpept {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-midnight-800);
+  }
+  .vx-mpept__inner {
+    position: relative;
+    z-index: 1;
+  }
+  .vx-mpept__grid {
+    list-style: none;
+    margin: 3rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .vx-mpept__grid :global(.vx-tcard__body),
+  .vx-mpept__grid :global(.vx-tcard__group) {
+    color: color-mix(in srgb, var(--color-ivory) 76%, transparent);
+  }
+  .vx-mpept__foot {
+    display: flex;
+    justify-content: center;
+    margin-top: 3rem;
+  }
+
+  .vx-longev {
+    background: var(--color-bone);
+  }
+  .vx-longev__text {
+    margin: 2rem 0 0;
+    color: var(--color-slate);
+    line-height: 1.8;
+  }
+
+  @media (min-width: 700px) {
+    .vx-mpept__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1040px) {
+    .vx-mpept__grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

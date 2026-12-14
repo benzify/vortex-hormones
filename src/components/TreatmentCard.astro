@@ -1,0 +1,66 @@
+---
+import { fdaBadge, type Treatment } from '../data/treatments';
+
+export interface Props {
+  treatment: Treatment;
+  /** Show the longer description instead of the one-line summary. */
+  detailed?: boolean;
+  href?: string;
+}
+const { treatment, detailed = false, href } = Astro.props;
+const badge = fdaBadge(treatment.fdaStatus);
+---
+
+<article class="vx-card vx-tcard">
+  <div class="vx-tcard__top">
+    <span class={`vx-badge ${badge.variant === 'rx' ? 'vx-badge--rx' : ''}`}>{badge.label}</span>
+    <span class="vx-tcard__group">{treatment.group}</span>
+  </div>
+
+  <h3 class="vx-h3 vx-tcard__title">{treatment.name}</h3>
+
+  <p class="vx-tcard__body">{detailed && treatment.detail ? treatment.detail : treatment.summary}</p>
+
+  <div class="vx-tcard__foot">
+    <a class="vx-btn vx-btn--gold vx-btn--sm" href={href ?? '/contact'}>
+      Book a Consultation
+      <span class="sr-only"> about {treatment.name}</span>
+    </a>
+  </div>
+</article>
+
+<style>
+  .vx-tcard {
+    padding: 1.85rem;
+    gap: 1rem;
+    height: 100%;
+  }
+  .vx-tcard__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .vx-tcard__group {
+    font-family: var(--font-ui);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-slate);
+  }
+  .vx-tcard__title {
+    margin: 0;
+  }
+  .vx-tcard__body {
+    margin: 0;
+    color: var(--color-slate);
+    line-height: 1.65;
+    font-size: 1.02rem;
+  }
+  .vx-tcard__foot {
+    margin-top: auto;
+    padding-top: 0.75rem;
+  }
+</style>

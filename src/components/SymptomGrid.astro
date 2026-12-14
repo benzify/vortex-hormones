@@ -1,0 +1,102 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { symptomQualifier } from '../data/treatments';
+
+export interface Props {
+  symptoms: string[];
+  eyebrow?: string;
+  title?: string;
+  lead?: string;
+  id?: string;
+  dark?: boolean;
+}
+const {
+  symptoms,
+  eyebrow = 'Symptoms',
+  title = 'Could hormones be the reason?',
+  lead,
+  id = 'symptoms',
+  dark = false,
+} = Astro.props;
+---
+
+<section class={`vx-section vx-symp ${dark ? 'on-dark' : ''}`} id={id} aria-labelledby={`${id}-title`}>
+  <div class="vx-container">
+    <SectionHeading id={`${id}-title`} eyebrow={eyebrow} title={title} lead={lead} align="center" />
+
+    <ul class="vx-symp__grid">
+      {
+        symptoms.map((s, i) => (
+          <li class="vx-symp__item" data-reveal style={`--reveal-delay:${i * 45}ms`}>
+            <span class="vx-symp__dot" aria-hidden="true" />
+            {s}
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="vx-symp__qualifier">{symptomQualifier}</p>
+  </div>
+</section>
+
+<style>
+  .vx-symp__grid {
+    list-style: none;
+    margin: 3rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: 1fr;
+  }
+  .vx-symp__item {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1.05rem 1.25rem;
+    border: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
+    border-radius: var(--vx-radius);
+    background: #fff;
+    font-size: 1.05rem;
+    line-height: 1.4;
+    transition: border-color var(--vx-dur) var(--vx-ease);
+  }
+  .vx-symp__item:hover {
+    border-color: color-mix(in srgb, var(--color-gold-500) 55%, transparent);
+  }
+  .on-dark .vx-symp__item {
+    background: color-mix(in srgb, var(--color-midnight-700) 75%, transparent);
+    border-color: color-mix(in srgb, var(--color-gold-400) 20%, transparent);
+    color: var(--color-ivory);
+  }
+  .vx-symp__dot {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-gold-500);
+  }
+
+  .vx-symp__qualifier {
+    margin: 2.5rem auto 0;
+    max-width: 68ch;
+    text-align: center;
+    font-family: var(--font-ui);
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--color-slate);
+  }
+  .on-dark .vx-symp__qualifier {
+    color: color-mix(in srgb, var(--color-ivory) 68%, transparent);
+  }
+
+  @media (min-width: 620px) {
+    .vx-symp__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1000px) {
+    .vx-symp__grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

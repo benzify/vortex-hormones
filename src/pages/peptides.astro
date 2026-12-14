@@ -1,0 +1,251 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CareProcess from '../components/CareProcess.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import { site } from '../data/site';
+import { peptides, fdaBadge } from '../data/treatments';
+import { peptideFaqs } from '../data/faqs';
+
+const breadcrumb = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Peptides & Cellular Optimization',
+      item: `${site.url}/peptides`,
+    },
+  ],
+};
+
+const faqSchema = {
+  '@type': 'FAQPage',
+  '@id': `${site.url}/peptides#faq`,
+  mainEntity: peptideFaqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<Base
+  title="Peptide Therapy in Cumming, GA | Vortex Hormones"
+  description="Prescription peptide therapy and cellular optimization for men and women in Cumming, GA — sermorelin, GHK-Cu, PT-141 and NAD+, considered following medical evaluation."
+  path="/peptides"
+  schema={[breadcrumb, faqSchema]}
+>
+  <PageHero
+    video="peptides"
+    eyebrow="Peptides & cellular optimization"
+    title="Prescription peptides,"
+    accent="prescribed carefully."
+    lead="Available to men and women following medical evaluation. These are prescription decisions made by a clinician who knows your history — not products selected from a catalogue."
+  >
+    <div class="vx-phero__actions">
+      <a class="vx-btn vx-btn--gold" href={site.cta.primary.href}>Book Your Consultation</a>
+      <a class="vx-btn vx-btn--ghost" href={site.phone.href}>Call {site.phone.display}</a>
+    </div>
+  </PageHero>
+
+  <!-- honest framing before the catalogue -->
+  <section class="vx-section-tight vx-intro">
+    <div class="vx-narrow">
+      <p class="vx-intro__text">
+        Peptides have become a crowded and often overhyped corner of wellness marketing. Vortex
+        approaches them the same way we approach any prescription: evaluate first, explain what is
+        known and what is not, prescribe only when it is clinically appropriate, and follow up.
+      </p>
+      <p class="vx-intro__note">
+        <strong>A note on terminology.</strong> NAD+ is a coenzyme, not a peptide. It appears here
+        because it belongs to the same conversation about cellular health, which is why this section
+        is called Peptides &amp; Cellular Optimization rather than simply &ldquo;peptides.&rdquo;
+      </p>
+    </div>
+  </section>
+
+  <section class="vx-section vx-plist" id="therapies" aria-labelledby="therapies-title">
+    <div class="vx-container">
+      <SectionHeading id="therapies-title"
+        eyebrow="Therapies"
+        title="What each one actually is."
+        lead="Descriptions below are educational. They are not a recommendation, and they are not a promise of any outcome."
+      />
+
+      <div class="vx-plist__grid">
+        {
+          peptides.map((p, i) => {
+            const badge = fdaBadge(p.fdaStatus);
+            return (
+              <article class="vx-pitem" id={p.slug} data-reveal style={`--reveal-delay:${i * 70}ms`}>
+                <div class="vx-pitem__head">
+                  <span class={`vx-badge ${badge.variant === 'rx' ? 'vx-badge--rx' : ''}`}>
+                    {badge.label}
+                  </span>
+                  <span class="vx-pitem__group">{p.group}</span>
+                </div>
+                <h3 class="vx-h3 vx-pitem__title">{p.name}</h3>
+                <p class="vx-pitem__body">{p.detail}</p>
+                <a class="vx-btn vx-btn--ghost vx-btn--sm vx-pitem__cta" href="/contact">
+                  Ask about {p.name}
+                </a>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="vx-section on-dark vx-safety" aria-labelledby="safety-title">
+    <div class="vx-aura" aria-hidden="true"></div>
+    <div class="vx-narrow vx-safety__inner">
+      <p class="vx-eyebrow">What we will not tell you</p>
+      <h2 class="vx-h2 vx-safety__title" id="safety-title">
+        No clinic can promise you an outcome.
+      </h2>
+      <p class="vx-safety__text">
+        You will not read on this site that a peptide will reverse aging, heal an injury, guarantee
+        fat loss, guarantee muscle gain, cure a disease, restore your memory or turn back a
+        biological clock. Those claims are common in this space and they are not supportable.
+      </p>
+      <p class="vx-safety__text">
+        What Vortex can offer is a clinician who evaluates whether a therapy is appropriate for you,
+        explains the state of the evidence honestly, dispenses through a licensed pharmacy, and
+        follows up to review how you responded. Individual results vary, and some patients are not
+        candidates.
+      </p>
+      <div class="vx-safety__actions">
+        <a class="vx-btn vx-btn--gold" href={site.cta.primary.href}>Book a Consultation</a>
+        <a class="vx-btn vx-btn--ghost" href="/our-pharmacy">About our pharmacy access</a>
+      </div>
+    </div>
+  </section>
+
+  <CareProcess />
+  <FAQ
+    faqs={peptideFaqs}
+    eyebrow="Peptide FAQ"
+    title="Questions worth asking."
+    id="faq"
+  />
+  <CTA
+    eyebrow="Peptides"
+    title="Start with an evaluation."
+    body="Whether any of these therapies is right for you is a clinical question. Book a consultation and get a straight answer."
+  />
+</Base>
+
+<style>
+  .vx-phero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+
+  .vx-intro__text {
+    margin: 0;
+    font-size: clamp(1.15rem, 1.2vw + 0.95rem, 1.4rem);
+    line-height: 1.65;
+    color: var(--color-slate);
+  }
+  .vx-intro__note {
+    margin: 1.75rem 0 0;
+    padding: 1.1rem 1.25rem;
+    border-left: 3px solid var(--color-gold-500);
+    background: color-mix(in srgb, var(--color-gold-500) 8%, transparent);
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--color-slate);
+  }
+  .vx-intro__note strong {
+    color: var(--color-ink);
+  }
+
+  .vx-plist {
+    background: var(--color-bone);
+  }
+  .vx-plist__grid {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 3rem;
+  }
+  .vx-pitem {
+    display: grid;
+    gap: 0.9rem;
+    align-content: start;
+    padding: 2rem 1.9rem;
+    background: var(--color-paper);
+    border: 1px solid color-mix(in srgb, var(--color-ink) 11%, transparent);
+    border-radius: var(--vx-radius-lg);
+    scroll-margin-top: calc(var(--vx-header-h) + 2rem);
+    transition: border-color var(--vx-dur) var(--vx-ease);
+  }
+  .vx-pitem:hover {
+    border-color: color-mix(in srgb, var(--color-gold-500) 50%, transparent);
+  }
+  .vx-pitem__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .vx-pitem__group {
+    font-family: var(--font-ui);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-slate);
+  }
+  .vx-pitem__title {
+    margin: 0;
+  }
+  .vx-pitem__body {
+    margin: 0;
+    color: var(--color-slate);
+    line-height: 1.7;
+  }
+  .vx-pitem__cta {
+    justify-self: start;
+    margin-top: 0.5rem;
+  }
+
+  .vx-safety {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-midnight-900);
+  }
+  .vx-safety__inner {
+    position: relative;
+    z-index: 1;
+  }
+  .vx-safety__title {
+    margin: 1.25rem 0 0;
+  }
+  .vx-safety__text {
+    margin: 1.5rem 0 0;
+    color: color-mix(in srgb, var(--color-ivory) 80%, transparent);
+    line-height: 1.8;
+  }
+  .vx-safety__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+
+  @media (min-width: 820px) {
+    .vx-plist__grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+  }
+</style>

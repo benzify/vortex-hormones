@@ -1,0 +1,14 @@
+# Cloudflare Pages configuration for vortexhormones.com
+#
+# Static output from Astro lives in dist/. The consultation form handler in
+# functions/api/lead.js is bundled automatically as a Pages Function.
+#
+# Secrets are NEVER stored here. Set RESEND_API_KEY, LEAD_TO_EMAIL and
+# LEAD_FROM_EMAIL in the Pages project (Settings -> Environment variables)
+# as encrypted secrets, or with `wrangler pages secret put <NAME>`.
+
+name = "vortex-hormones"
+pages_build_output_dir = "dist"
+
+# Pinned so a deploy today and a deploy in six months behave identically.
+compatibility_date = "2026-05-15"

@@ -1,0 +1,306 @@
+@import "tailwindcss";
+
+/* ============================================================
+   VORTEX HORMONES — DESIGN SYSTEM
+   Premium editorial-medical. Deep midnight + refined gold on
+   warm paper. Display serif over a reading serif.
+   ============================================================ */
+
+@theme {
+  /* ---- Metallic accent ---- */
+  --color-gold-200: #f3e2a3;
+  --color-gold-400: #e2c25b;
+  --color-gold-500: #d4af37;
+  --color-gold-700: #ad8726;
+  --color-gold-900: #7a5d12;
+
+  /* ---- Deep tone ---- */
+  --color-midnight-500: #2a3a66;
+  --color-midnight-600: #1e2b4d;
+  --color-midnight-700: #162039;
+  --color-midnight-800: #10172b;
+  --color-midnight-900: #0a0f1f;
+
+  /* ---- Neutrals ---- */
+  --color-paper: #fbf9f4;
+  --color-ivory: #f8f4ec;
+  --color-bone: #efe9dc;
+  --color-ink: #1c1a15;
+  --color-slate: #4a5062;
+
+  /* ---- Type ---- */
+  --font-head: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  --font-body: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-ui: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* ---- Motion ---- */
+  --ease-vx: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --vx-container: min(1200px, 92vw);
+  --vx-narrow: min(880px, 92vw);
+  --vx-radius-sm: 6px;
+  --vx-radius: 14px;
+  --vx-radius-lg: 22px;
+  --vx-dur: 420ms;
+  --vx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --vx-header-h: 76px;
+
+  --vx-h1: clamp(2.5rem, 5vw, 4.2rem);
+  --vx-h2: clamp(1.95rem, 3.6vw, 3rem);
+  --vx-h3: clamp(1.35rem, 2.2vw, 1.8rem);
+
+  color-scheme: light;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--vx-header-h) + 1rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+}
+
+/* ------------------------------------------------ base ---- */
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: clamp(1.0625rem, 0.4vw + 1rem, 1.1875rem);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-head);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: 0.005em;
+  text-wrap: balance;
+}
+
+p { text-wrap: pretty; }
+
+/* Focus: always visible, never removed. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-gold-700);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.on-dark :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline-color: var(--color-gold-400);
+}
+
+::selection { background: var(--color-gold-200); color: var(--color-ink); }
+
+/* ------------------------------------------------ layout ---- */
+
+.vx-container { width: var(--vx-container); margin-inline: auto; }
+.vx-narrow    { width: var(--vx-narrow);    margin-inline: auto; }
+
+.vx-section { padding-block: clamp(4rem, 8vw, 7.5rem); }
+.vx-section-tight { padding-block: clamp(3rem, 5vw, 4.5rem); }
+
+.on-dark { background: var(--color-midnight-800); color: var(--color-ivory); }
+.on-dark h1, .on-dark h2, .on-dark h3, .on-dark h4 { color: var(--color-ivory); }
+
+/* ------------------------------------------------ type ---- */
+
+.vx-h1 { font-size: var(--vx-h1); }
+.vx-h2 { font-size: var(--vx-h2); }
+.vx-h3 { font-size: var(--vx-h3); }
+
+/* Small-caps label — the reference's signature section marker. */
+.vx-eyebrow {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-gold-900);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.vx-eyebrow::before {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+.vx-eyebrow--center::after {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+.on-dark .vx-eyebrow { color: var(--color-gold-400); }
+
+.vx-lead {
+  font-size: clamp(1.15rem, 1.1vw + 0.95rem, 1.45rem);
+  line-height: 1.6;
+  color: var(--color-slate);
+}
+.on-dark .vx-lead { color: color-mix(in srgb, var(--color-ivory) 82%, transparent); }
+
+.vx-rule {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(90deg, transparent, var(--color-gold-500), transparent);
+  opacity: 0.5;
+}
+
+/* ------------------------------------------------ buttons ---- */
+
+.vx-btn {
+  --btn-bg: var(--color-midnight-800);
+  --btn-fg: var(--color-ivory);
+  --btn-bd: var(--color-midnight-800);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.8rem 1.7rem;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--btn-bd);
+  border-radius: 999px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  cursor: pointer;
+  transition: background var(--vx-dur) var(--vx-ease),
+              color var(--vx-dur) var(--vx-ease),
+              border-color var(--vx-dur) var(--vx-ease),
+              transform 200ms var(--vx-ease);
+}
+.vx-btn:hover { transform: translateY(-2px); }
+
+.vx-btn--gold {
+  --btn-bg: var(--color-gold-500);
+  --btn-fg: var(--color-midnight-900);
+  --btn-bd: var(--color-gold-500);
+}
+.vx-btn--gold:hover { --btn-bg: var(--color-gold-400); --btn-bd: var(--color-gold-400); }
+
+.vx-btn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--color-ink);
+  --btn-bd: color-mix(in srgb, var(--color-ink) 28%, transparent);
+}
+.vx-btn--ghost:hover { --btn-bg: var(--color-ink); --btn-fg: var(--color-paper); --btn-bd: var(--color-ink); }
+
+.on-dark .vx-btn--ghost {
+  --btn-fg: var(--color-ivory);
+  --btn-bd: color-mix(in srgb, var(--color-gold-400) 55%, transparent);
+}
+.on-dark .vx-btn--ghost:hover { --btn-bg: var(--color-gold-400); --btn-fg: var(--color-midnight-900); }
+
+.vx-btn--sm { min-height: 40px; padding: 0.55rem 1.15rem; font-size: 0.7rem; }
+
+/* ------------------------------------------------ cards ---- */
+
+.vx-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
+  border-radius: var(--vx-radius-lg);
+  overflow: hidden;
+  transition: transform var(--vx-dur) var(--vx-ease),
+              box-shadow var(--vx-dur) var(--vx-ease),
+              border-color var(--vx-dur) var(--vx-ease);
+}
+.vx-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--color-gold-500) 45%, transparent);
+  box-shadow: 0 18px 44px -22px rgba(10, 15, 31, 0.35);
+}
+.on-dark .vx-card {
+  background: var(--color-midnight-700);
+  border-color: color-mix(in srgb, var(--color-gold-400) 20%, transparent);
+}
+
+.vx-badge {
+  display: inline-block;
+  font-family: var(--font-ui);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-gold-500) 16%, transparent);
+  color: var(--color-gold-900);
+  border: 1px solid color-mix(in srgb, var(--color-gold-700) 35%, transparent);
+}
+.vx-badge--rx {
+  background: color-mix(in srgb, var(--color-midnight-500) 12%, transparent);
+  color: var(--color-midnight-600);
+  border-color: color-mix(in srgb, var(--color-midnight-500) 30%, transparent);
+}
+.on-dark .vx-badge { color: var(--color-gold-200); }
+.on-dark .vx-badge--rx { color: #cdd8f2; border-color: color-mix(in srgb, #cdd8f2 30%, transparent); }
+
+/* ------------------------------------------------ reveal ---- */
+
+.vx-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 800ms var(--vx-ease), transform 800ms var(--vx-ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.vx-reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vx-reveal { opacity: 1; transform: none; transition: none; }
+  .vx-btn:hover, .vx-card:hover { transform: none; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ------------------------------------------------ misc ---- */
+
+.vx-skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 200;
+  background: var(--color-midnight-800);
+  color: var(--color-ivory);
+  padding: 0.9rem 1.4rem;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  border-radius: 0 0 var(--vx-radius) 0;
+}
+.vx-skip:focus { left: 0; }
+
+.vx-hairline { border-top: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent); }
+.on-dark .vx-hairline { border-top-color: color-mix(in srgb, var(--color-gold-400) 22%, transparent); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* Fine gold grain used behind dark editorial blocks. */
+.vx-aura {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 55% at 18% 8%, rgba(212, 175, 55, 0.13), transparent 62%),
+    radial-gradient(50% 50% at 88% 92%, rgba(42, 58, 102, 0.55), transparent 65%);
+}

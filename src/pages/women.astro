@@ -1,0 +1,195 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CategoryDetail from '../components/CategoryDetail.astro';
+import SymptomGrid from '../components/SymptomGrid.astro';
+import TreatmentCard from '../components/TreatmentCard.astro';
+import CareProcess from '../components/CareProcess.astro';
+import PharmacyDifference from '../components/PharmacyDifference.astro';
+import CTA from '../components/CTA.astro';
+import { site } from '../data/site';
+import { womenCategories, peptides, symptomsWomen } from '../data/treatments';
+
+const breadcrumb = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+    { '@type': 'ListItem', position: 2, name: "Women's Hormone Care", item: `${site.url}/women` },
+  ],
+};
+---
+
+<Base
+  title="Women's Hormone Therapy & Menopause Care in Cumming, GA | Vortex Hormones"
+  description="Hormone evaluation, perimenopause and menopause care, HRT when appropriate, weight management and peptide therapy for women in Cumming, GA. Physician-directed and locally based."
+  path="/women"
+  schema={[breadcrumb]}
+>
+  <PageHero
+    video="women"
+    eyebrow="Women's hormone care"
+    title="You know something"
+    accent="has changed."
+    lead="Hormonal change is a normal stage of life. Being told it is 'just stress' when you know otherwise is not. Evaluation at Vortex starts with objective testing and a clinician who listens to the whole picture."
+  >
+    <div class="vx-phero__actions">
+      <a class="vx-btn vx-btn--gold" href={site.cta.primary.href}>Book Your Consultation</a>
+      <a class="vx-btn vx-btn--ghost" href={site.phone.href}>Call {site.phone.display}</a>
+    </div>
+  </PageHero>
+
+  <SymptomGrid
+    symptoms={symptomsWomen}
+    eyebrow="What women tell us"
+    title="Common concerns we hear."
+    lead="Any of these can be worth evaluating, whether or not you are near menopause."
+    id="women-symptoms"
+  />
+
+  <section class="vx-section" id="programs" aria-labelledby="wprograms-title">
+    <div class="vx-container">
+      <SectionHeading id="wprograms-title"
+        eyebrow="Women's programs"
+        title="What we treat, and how."
+        lead="Every program begins the same way — comprehensive testing, a clinician's evaluation, and an honest conversation about options, benefits and risks."
+      />
+      <div class="vx-programs">
+        <CategoryDetail categories={womenCategories} />
+      </div>
+    </div>
+  </section>
+
+  <section class="vx-section vx-hrt" id="hrt" aria-labelledby="hrt-title">
+    <div class="vx-narrow">
+      <SectionHeading id="hrt-title"
+        eyebrow="Hormone replacement therapy"
+        title="A real conversation about HRT."
+        lead="Hormone therapy helps many women. It is not right for everyone, and the decision deserves more than a sales pitch."
+      />
+      <p class="vx-hrt__text">
+        Whether hormone therapy is appropriate depends on your symptoms, your medical and family
+        history, your laboratory results and your own priorities. At Vortex, your clinician will walk
+        through what the evidence supports, what the risks are for someone with your history, what the
+        alternatives look like, and how you would be monitored over time. If hormone therapy is not
+        appropriate for you, we will say so and discuss what else may help.
+      </p>
+      <p class="vx-hrt__text">
+        Treatment is individualized following evaluation. Prescription medications require medical
+        evaluation and may not be appropriate for every patient. Individual results vary.
+      </p>
+    </div>
+  </section>
+
+  <section class="vx-section on-dark vx-wpept" id="peptides" aria-labelledby="women-peptides-title">
+    <div class="vx-aura" aria-hidden="true"></div>
+    <div class="vx-container vx-wpept__inner">
+      <SectionHeading id="women-peptides-title"
+        eyebrow="Peptides &amp; cellular optimization"
+        title="Peptide therapies for women."
+        lead="Prescription therapies that may be considered as part of an individualized plan, following medical evaluation."
+        align="center"
+      />
+
+      <ul class="vx-wpept__grid">
+        {
+          peptides.map((p, i) => (
+            <li data-reveal style={`--reveal-delay:${i * 70}ms`}>
+              <TreatmentCard treatment={p} href="/peptides" />
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="vx-wpept__foot">
+        <a class="vx-btn vx-btn--gold" href="/peptides">More on peptide therapies</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="vx-section vx-wlongev" id="longevity" aria-labelledby="wlongevity-title">
+    <div class="vx-narrow">
+      <SectionHeading id="wlongevity-title"
+        eyebrow="Longevity &amp; wellness"
+        title="The long view."
+        lead="What happens hormonally in midlife has consequences well beyond symptom relief."
+      />
+      <p class="vx-wlongev__text">
+        Bone health, cardiometabolic risk, body composition and sleep all shift during and after the
+        hormonal transition. Vortex reviews these alongside your hormone panel so the plan accounts
+        for more than the symptoms in front of you, and repeat testing tracks direction over time.
+        Recommendations are evidence-informed and practical. Individual results vary.
+      </p>
+    </div>
+  </section>
+
+  <PharmacyDifference />
+  <CareProcess />
+  <CTA
+    eyebrow="Women's care"
+    title="Get an answer, not a shrug."
+    body="Book a consultation and start with real data. You will get a straight explanation of what your results mean and what your options are."
+  />
+</Base>
+
+<style>
+  .vx-phero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+  .vx-programs {
+    margin-top: 3rem;
+  }
+
+  .vx-hrt {
+    background: var(--color-bone);
+  }
+  .vx-hrt__text,
+  .vx-wlongev__text {
+    margin: 1.5rem 0 0;
+    color: var(--color-slate);
+    line-height: 1.8;
+  }
+  .vx-hrt__text:first-of-type {
+    margin-top: 2rem;
+  }
+
+  .vx-wpept {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-midnight-800);
+  }
+  .vx-wpept__inner {
+    position: relative;
+    z-index: 1;
+  }
+  .vx-wpept__grid {
+    list-style: none;
+    margin: 3rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .vx-wpept__grid :global(.vx-tcard__body),
+  .vx-wpept__grid :global(.vx-tcard__group) {
+    color: color-mix(in srgb, var(--color-ivory) 76%, transparent);
+  }
+  .vx-wpept__foot {
+    display: flex;
+    justify-content: center;
+    margin-top: 3rem;
+  }
+
+  @media (min-width: 700px) {
+    .vx-wpept__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1040px) {
+    .vx-wpept__grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

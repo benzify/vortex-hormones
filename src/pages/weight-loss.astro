@@ -1,0 +1,214 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CareProcess from '../components/CareProcess.astro';
+import PharmacyDifference from '../components/PharmacyDifference.astro';
+import CTA from '../components/CTA.astro';
+import { site } from '../data/site';
+
+const breadcrumb = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Medical Weight Management',
+      item: `${site.url}/weight-loss`,
+    },
+  ],
+};
+
+const evaluated = [
+  {
+    k: 'Metabolic markers',
+    v: 'Glucose and insulin-related values, lipids and the markers that describe how your body is handling fuel.',
+  },
+  {
+    k: 'Thyroid function',
+    v: 'An underactive thyroid can make weight change difficult and is worth ruling in or out early.',
+  },
+  {
+    k: 'Hormonal contributors',
+    v: 'Hormonal changes affect body composition in both men and women, and they interact with everything else on this list.',
+  },
+  {
+    k: 'Medications and history',
+    v: 'Some common medications make weight loss harder. So does a history of restrictive dieting.',
+  },
+  {
+    k: 'Sleep and stress',
+    v: 'Both are real physiological inputs, not lifestyle footnotes.',
+  },
+];
+---
+
+<Base
+  title="Medical Weight Loss in Cumming, GA | Vortex Hormones"
+  description="Physician-supervised medical weight management in Cumming, GA. Metabolic and hormonal evaluation, personalized treatment when appropriate, and clinician follow-up."
+  path="/weight-loss"
+  schema={[breadcrumb]}
+>
+  <PageHero
+    video="weight-loss"
+    eyebrow="Medical weight management"
+    title="Weight is a medical topic,"
+    accent="not a willpower topic."
+    lead="Evaluation looks at the metabolic and hormonal contributors before any treatment is recommended — because the reason matters as much as the number."
+  >
+    <div class="vx-phero__actions">
+      <a class="vx-btn vx-btn--gold" href={site.cta.primary.href}>Book a Consultation</a>
+      <a class="vx-btn vx-btn--ghost" href={site.phone.href}>Call {site.phone.display}</a>
+    </div>
+  </PageHero>
+
+  <section class="vx-section-tight vx-wintro">
+    <div class="vx-narrow">
+      <p class="vx-wintro__text">
+        Most weight programmes sell a medication first and ask questions later. Vortex evaluates
+        first. That means understanding what is making weight change difficult for you specifically,
+        then deciding — with you — whether prescription therapy belongs in the plan at all.
+      </p>
+    </div>
+  </section>
+
+  <section class="vx-section vx-weval" id="evaluation" aria-labelledby="weval-title">
+    <div class="vx-container vx-weval__inner">
+      <div>
+        <SectionHeading id="weval-title"
+          eyebrow="What gets evaluated"
+          title="The things a scale can't tell you."
+          lead="Laboratory testing and clinical history together give a far more useful picture than a weight and a goal."
+        />
+      </div>
+
+      <ul class="vx-weval__list">
+        {
+          evaluated.map((e, i) => (
+            <li data-reveal style={`--reveal-delay:${i * 70}ms`}>
+              <span class="vx-weval__k">{e.k}</span>
+              <span class="vx-weval__v">{e.v}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="vx-section on-dark vx-wrx" id="medication" aria-labelledby="wrx-title">
+    <div class="vx-aura" aria-hidden="true"></div>
+    <div class="vx-narrow vx-wrx__inner">
+      <p class="vx-eyebrow">Prescription therapy</p>
+      <h2 class="vx-h2 vx-wrx__title" id="wrx-title">When medication is part of the plan.</h2>
+      <p class="vx-wrx__text">
+        Prescription weight management medications can help many patients, and they are not
+        appropriate for everyone. Whether a medication is suitable for you depends on your medical
+        history, your laboratory results, other medications you take and your own preferences after
+        an honest discussion of benefits, side effects and cost.
+      </p>
+      <p class="vx-wrx__text">
+        If prescription therapy is appropriate, your clinician will tell you specifically which
+        medication is being prescribed and whether it is a commercially manufactured FDA-approved
+        product or a compounded preparation. Those are different things, and you deserve to know
+        which one you are receiving.
+      </p>
+      <p class="vx-wrx__text">
+        Treatment continues with follow-up. Dose, tolerability and progress are reviewed rather than
+        assumed. Individual results vary, and no clinic can promise you a specific outcome.
+      </p>
+      <div class="vx-wrx__actions">
+        <a class="vx-btn vx-btn--gold" href={site.cta.primary.href}>Book a Consultation</a>
+        <a class="vx-btn vx-btn--ghost" href="/our-pharmacy">How dispensing works</a>
+      </div>
+    </div>
+  </section>
+
+  <PharmacyDifference />
+  <CareProcess />
+  <CTA
+    eyebrow="Weight management"
+    title="Start with an evaluation."
+    body="Find out what is actually making this hard, and what a realistic plan looks like for you."
+  />
+</Base>
+
+<style>
+  .vx-phero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+  .vx-wintro__text {
+    margin: 0;
+    font-size: clamp(1.15rem, 1.2vw + 0.95rem, 1.4rem);
+    line-height: 1.7;
+    color: var(--color-slate);
+  }
+
+  .vx-weval {
+    background: var(--color-bone);
+  }
+  .vx-weval__inner {
+    display: grid;
+    gap: 3rem;
+    align-items: start;
+  }
+  .vx-weval__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.4rem;
+  }
+  .vx-weval__list li {
+    display: grid;
+    gap: 0.4rem;
+    padding-left: 1.5rem;
+    border-left: 1px solid color-mix(in srgb, var(--color-gold-700) 40%, transparent);
+  }
+  .vx-weval__k {
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-gold-900);
+  }
+  .vx-weval__v {
+    color: var(--color-slate);
+    line-height: 1.65;
+  }
+
+  .vx-wrx {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-midnight-900);
+  }
+  .vx-wrx__inner {
+    position: relative;
+    z-index: 1;
+  }
+  .vx-wrx__title {
+    margin: 1.25rem 0 0;
+  }
+  .vx-wrx__text {
+    margin: 1.5rem 0 0;
+    color: color-mix(in srgb, var(--color-ivory) 80%, transparent);
+    line-height: 1.8;
+  }
+  .vx-wrx__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+
+  @media (min-width: 900px) {
+    .vx-weval__inner {
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 4rem;
+    }
+  }
+</style>

@@ -1,0 +1,56 @@
+---
+import Prose from '../layouts/Prose.astro';
+import { site } from '../data/site';
+---
+
+<Prose
+  title="Accessibility | Vortex Hormones"
+  description="Vortex Hormones is committed to making vortexhormones.com usable by everyone, targeting WCAG 2.2 Level AA."
+  path="/accessibility"
+  eyebrow="Accessibility"
+  heading="Accessibility Statement"
+  lead="We want this site to work for everyone, including people using a screen reader, a keyboard, magnification or reduced motion."
+  updated="August 2026"
+>
+  <h2>Our target</h2>
+  <p>
+    This website is built to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at Level AA as
+    closely as is reasonably practical.
+  </p>
+
+  <h2>What we have built in</h2>
+  <ul>
+    <li>Semantic HTML with a sensible heading structure on every page.</li>
+    <li>Full keyboard navigation, including the main menu, the mobile menu and all tab controls.</li>
+    <li>A visible focus indicator on every interactive element — we never remove focus styles.</li>
+    <li>A &ldquo;skip to main content&rdquo; link as the first focusable item on each page.</li>
+    <li>Form fields with real, associated labels and error messages announced to assistive tech.</li>
+    <li>Text and interface colours checked against WCAG AA contrast ratios.</li>
+    <li>
+      Respect for the <code>prefers-reduced-motion</code> setting — animations and scroll effects are
+      disabled if your system asks for reduced motion.
+    </li>
+    <li>Descriptive alternative text for meaningful images, and decorative graphics hidden from screen readers.</li>
+    <li>Touch targets sized for comfortable use on a phone.</li>
+    <li>Layouts that reflow without horizontal scrolling down to small screen widths.</li>
+  </ul>
+
+  <h2>Known limitations</h2>
+  <p>
+    The embedded Google Map on our contact and location sections is a third-party component whose
+    accessibility we do not control. The same information — our full address and a directions link —
+    is always available as plain text and links next to the map, so nothing is only reachable through
+    it.
+  </p>
+
+  <h2>Tell us if something does not work</h2>
+  <p>
+    If you encounter a barrier on this site, we want to hear about it and we will fix it. Call us at{' '}
+    <a href={site.phone.href}>{site.phone.display}</a> and describe the problem — the page you were
+    on, what you were trying to do, and the assistive technology you were using if applicable.
+  </p>
+  <p>
+    If you need help booking a consultation and this website is not working for you, calling the
+    practice directly will always get you scheduled.
+  </p>
+</Prose>

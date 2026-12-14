@@ -1,0 +1,92 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { labPanels } from '../data/treatments';
+---
+
+<section class="vx-section vx-labs" id="lab-testing" aria-labelledby="labs-title">
+  <div class="vx-container vx-labs__inner">
+    <div class="vx-labs__copy">
+      <SectionHeading id="labs-title"
+        eyebrow="Laboratory testing"
+        title="Data before decisions."
+        lead="Symptoms tell your clinician where to look. Laboratory testing tells them what is actually happening."
+      />
+
+      <p class="vx-labs__text">
+        Hormonal symptoms overlap with thyroid conditions, sleep disorders, medication effects,
+        nutritional gaps and metabolic disease. A single number read in isolation can point in the
+        wrong direction. That is why evaluation at Vortex starts with a panel broad enough to see the
+        whole picture, reviewed by a clinician who explains what each value means for you.
+      </p>
+      <p class="vx-labs__text">
+        Follow-up testing matters just as much. Repeat labs are how your clinician evaluates your
+        response and decides whether your plan should change.
+      </p>
+
+      <a class="vx-btn vx-btn--ghost vx-labs__cta" href="/contact">Ask about testing</a>
+    </div>
+
+    <ul class="vx-labs__list">
+      {
+        labPanels.map((p, i) => (
+          <li class="vx-labs__item" data-reveal style={`--reveal-delay:${i * 80}ms`}>
+            <h3 class="vx-labs__item-title">{p.title}</h3>
+            <p class="vx-labs__item-body">{p.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .vx-labs {
+    background: var(--color-bone);
+  }
+  .vx-labs__inner {
+    display: grid;
+    gap: 3rem;
+    align-items: start;
+  }
+  .vx-labs__text {
+    margin: 1.35rem 0 0;
+    color: var(--color-slate);
+    line-height: 1.75;
+    max-width: 56ch;
+  }
+  .vx-labs__cta {
+    margin-top: 2rem;
+  }
+
+  .vx-labs__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  .vx-labs__item {
+    padding: 1.5rem 1.6rem;
+    background: var(--color-paper);
+    border: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
+    border-left: 3px solid var(--color-gold-500);
+    border-radius: 0 var(--vx-radius) var(--vx-radius) 0;
+  }
+  .vx-labs__item-title {
+    margin: 0 0 0.4rem;
+    font-size: 1.2rem;
+  }
+  .vx-labs__item-body {
+    margin: 0;
+    color: var(--color-slate);
+    line-height: 1.6;
+    font-size: 1.02rem;
+  }
+
+  @media (min-width: 980px) {
+    .vx-labs__inner {
+      grid-template-columns: 1fr 1fr;
+      gap: 4.5rem;
+    }
+  }
+</style>

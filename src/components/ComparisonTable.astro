@@ -1,0 +1,183 @@
+---
+/**
+ * Vortex vs. unverified online sellers.
+ *
+ * The right-hand column is labelled "Unverified Online Products & Sellers" on
+ * purpose. It is NOT a claim about legitimate telehealth practices, and the
+ * note below the table says so explicitly.
+ */
+import SectionHeading from './SectionHeading.astro';
+
+const vortex = [
+  'Medical evaluation before treatment',
+  'Laboratory testing that informs the plan',
+  'Clinician-directed treatment decisions',
+  'Licensed pharmacy access',
+  'A clear medication source',
+  'Ongoing clinical monitoring',
+  'A local team you can reach',
+  'One Cumming location',
+];
+
+const unverified = [
+  'Source may be unclear',
+  'Product identity may be difficult to verify',
+  'Limited or no clinical relationship',
+  'Inconsistent follow-up',
+  'Unknown storage and handling possible',
+  'No clinician reviewing your response',
+];
+---
+
+<section class="vx-section vx-compare" id="compare" aria-labelledby="compare-title">
+  <div class="vx-container">
+    <SectionHeading id="compare-title"
+      eyebrow="See the difference"
+      title="Know where your medication comes from."
+      lead="Hormone care is about more than getting a prescription. Sourcing, dispensing, storage, patient education and ongoing clinical monitoring all matter."
+      align="center"
+    />
+
+    <div class="vx-compare__grid">
+      <div class="vx-compare__col vx-compare__col--good" data-reveal>
+        <h3 class="vx-compare__head">
+          <span class="vx-compare__kicker">The Vortex approach</span>
+        </h3>
+        <ul class="vx-compare__list">
+          {
+            vortex.map((item) => (
+              <li>
+                <svg class="vx-compare__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                  <path
+                    d="M3 8.5 6.3 12 13 4.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="vx-compare__col vx-compare__col--risk" data-reveal style="--reveal-delay:120ms">
+        <h3 class="vx-compare__head">
+          <span class="vx-compare__kicker">Unverified online products &amp; sellers</span>
+        </h3>
+        <ul class="vx-compare__list">
+          {
+            unverified.map((item) => (
+              <li>
+                <svg class="vx-compare__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                  <path
+                    d="M8 4.2v4.6M8 11.4v.4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                  />
+                  <circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4" />
+                </svg>
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <p class="vx-compare__note">
+      This comparison refers specifically to unverified online sellers of grey-market or
+      research-labelled products. It is not a statement about legitimate telehealth practices, many
+      of which provide good care through licensed clinicians and licensed pharmacies. Prescription
+      medications should only be used under appropriate medical supervision.
+    </p>
+  </div>
+</section>
+
+<style>
+  .vx-compare__grid {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 3rem;
+  }
+  .vx-compare__col {
+    padding: 2rem 1.85rem;
+    border-radius: var(--vx-radius-lg);
+    border: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
+    background: #fff;
+  }
+  .vx-compare__col--good {
+    background: var(--color-midnight-800);
+    border-color: color-mix(in srgb, var(--color-gold-400) 35%, transparent);
+    color: var(--color-ivory);
+  }
+  .vx-compare__head {
+    margin: 0 0 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  }
+  .vx-compare__kicker {
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .vx-compare__col--good .vx-compare__kicker {
+    color: var(--color-gold-400);
+  }
+  .vx-compare__col--risk .vx-compare__kicker {
+    color: var(--color-slate);
+  }
+
+  .vx-compare__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.9rem;
+  }
+  .vx-compare__list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    line-height: 1.5;
+  }
+  .vx-compare__icon {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin-top: 0.3em;
+  }
+  .vx-compare__col--good .vx-compare__icon {
+    color: var(--color-gold-400);
+  }
+  .vx-compare__col--risk .vx-compare__icon {
+    color: var(--color-slate);
+  }
+  .vx-compare__col--risk .vx-compare__list li {
+    color: var(--color-slate);
+  }
+
+  .vx-compare__note {
+    margin: 2.5rem auto 0;
+    max-width: 80ch;
+    text-align: center;
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: var(--color-slate);
+  }
+
+  @media (min-width: 880px) {
+    .vx-compare__grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+  }
+</style>

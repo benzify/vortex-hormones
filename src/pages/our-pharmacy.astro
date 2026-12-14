@@ -1,0 +1,352 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ComparisonTable from '../components/ComparisonTable.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import LocationBlock from '../components/LocationBlock.astro';
+import { site } from '../data/site';
+import { pharmacyFlow } from '../data/treatments';
+import { pharmacyFaqs } from '../data/faqs';
+
+/*
+ * TODO_VERIFY_PHARMACY_OWNERSHIP
+ * Public records/directories identify a community pharmacy operating at
+ * 907 Buford Rd Ste 600, Cumming GA 30041 (listed as Cumming Pharmacy).
+ * Until the exact legal relationship between Vortex Hormones and that
+ * pharmacy is confirmed with documentation, this page says ONLY:
+ *   - "on-site pharmacy access"
+ *   - "pharmacy located at our Cumming location"
+ *   - "integrated access to a licensed pharmacy"
+ * It must NOT say Vortex owns, operates or controls the pharmacy.
+ */
+
+const breadcrumb = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+    { '@type': 'ListItem', position: 2, name: 'Our Pharmacy', item: `${site.url}/our-pharmacy` },
+  ],
+};
+
+const faqSchema = {
+  '@type': 'FAQPage',
+  '@id': `${site.url}/our-pharmacy#faq`,
+  mainEntity: pharmacyFaqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
+const matters = [
+  {
+    k: 'Sourcing',
+    v: 'A licensed pharmacy has a documented supply chain. An anonymous online seller does not.',
+  },
+  {
+    k: 'Dispensing',
+    v: 'A licensed pharmacist reviews the prescription, the dose and the interactions before it reaches you.',
+  },
+  {
+    k: 'Storage & handling',
+    v: 'Temperature-sensitive medications need to be stored and handled correctly. That is not something you can verify about a package from an unknown warehouse.',
+  },
+  {
+    k: 'Patient education',
+    v: 'Someone should show you how to use your medication, what to watch for, and when to call.',
+  },
+  {
+    k: 'Ongoing monitoring',
+    v: 'Repeat testing and clinician review are how a plan gets adjusted. A refill button is not clinical oversight.',
+  },
+];
+---
+
+<Base
+  title="On-Site Pharmacy Access | Vortex Hormones, Cumming GA"
+  description="Physician-directed care with access to a licensed pharmacy at our Cumming, GA location. Know where your medication comes from — from evaluation through dispensing and monitoring."
+  path="/our-pharmacy"
+  schema={[breadcrumb, faqSchema]}
+>
+  <PageHero
+    video="our-pharmacy"
+    eyebrow="Our pharmacy"
+    title="Know where your"
+    accent="medication comes from."
+    lead="Hormone care is about more than getting a prescription. Medication sourcing, dispensing, storage, patient education and ongoing clinical monitoring all matter."
+  >
+    <div class="vx-phero__actions">
+      <a class="vx-btn vx-btn--gold" href={site.cta.primary.href}>Book a Consultation</a>
+      <a class="vx-btn vx-btn--ghost" href={site.phone.href}>Call {site.phone.display}</a>
+    </div>
+  </PageHero>
+
+  <section class="vx-section-tight vx-open">
+    <div class="vx-narrow">
+      <p class="vx-open__text">
+        At Vortex, patients receive physician-directed care with access to a licensed pharmacy
+        located at our Cumming location, creating a more connected experience from evaluation through
+        treatment. From consultation to prescription dispensing, Vortex gives patients a more
+        connected healthcare experience.
+      </p>
+      <p class="vx-open__pull">
+        Clinical oversight doesn&rsquo;t stop when the prescription is written.
+      </p>
+    </div>
+  </section>
+
+  <!-- ---------------- flow ---------------- -->
+  <section class="vx-section on-dark vx-pflow" id="how" aria-labelledby="pflow-title">
+    <div class="vx-aura" aria-hidden="true"></div>
+    <div class="vx-container vx-pflow__inner">
+      <SectionHeading id="pflow-title"
+        eyebrow="Under one roof"
+        title="From first evaluation to ongoing care."
+        lead="Each stage informs the next, and it happens in one place rather than across three companies that never speak to each other."
+        align="center"
+      />
+
+      <ol class="vx-pflow__list">
+        {
+          pharmacyFlow.map((step, i) => (
+            <li class="vx-pflow__item" data-reveal style={`--reveal-delay:${i * 80}ms`}>
+              <span class="vx-pflow__n">{String(i + 1).padStart(2, '0')}</span>
+              <span class="vx-pflow__label">{step}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- ---------------- why it matters ---------------- -->
+  <section class="vx-section vx-matters" id="why" aria-labelledby="matters-title">
+    <div class="vx-container vx-matters__inner">
+      <div>
+        <SectionHeading id="matters-title"
+          eyebrow="Why it matters"
+          title="Five things that decide what actually reaches you."
+          lead="These are the parts of the medication journey that most patients never get to see."
+        />
+      </div>
+
+      <ul class="vx-matters__list">
+        {
+          matters.map((m, i) => (
+            <li data-reveal style={`--reveal-delay:${i * 70}ms`}>
+              <span class="vx-matters__k">{m.k}</span>
+              <span class="vx-matters__v">{m.v}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <ComparisonTable />
+
+  <!-- ---------------- regulatory honesty ---------------- -->
+  <section class="vx-section vx-reg" id="regulatory" aria-labelledby="reg-title">
+    <div class="vx-narrow">
+      <SectionHeading id="reg-title"
+        eyebrow="Plain language"
+        title="What the FDA does and doesn't do."
+        lead="A lot of hormone marketing gets this wrong, sometimes deliberately."
+      />
+
+      <ul class="vx-reg__list">
+        <li>
+          <span class="vx-reg__k">The FDA does not approve pharmacies.</span>
+          <span class="vx-reg__v"
+            >Pharmacies are licensed by state boards of pharmacy. Any clinic advertising an
+            &ldquo;FDA-approved pharmacy&rdquo; is describing something that does not exist.</span
+          >
+        </li>
+        <li>
+          <span class="vx-reg__k">Compounded medications are not FDA-approved products.</span>
+          <span class="vx-reg__v"
+            >Compounding is a legitimate, regulated practice for preparing a medication to meet an
+            individual patient&rsquo;s needs. That is different from FDA approval, and we will not
+            blur the two.</span
+          >
+        </li>
+        <li>
+          <span class="vx-reg__k">The FDA approves individual drug products.</span>
+          <span class="vx-reg__v"
+            >When a medication in your plan is a commercially manufactured, FDA-approved product, your
+            clinician will identify it as such specifically. We do not apply that label across the
+            board.</span
+          >
+        </li>
+      </ul>
+
+      <p class="vx-reg__note">
+        Prescription medications should only be used under appropriate medical supervision.
+      </p>
+    </div>
+  </section>
+
+  <FAQ faqs={pharmacyFaqs} eyebrow="Pharmacy FAQ" title="Straight answers." id="faq" />
+  <CTA
+    eyebrow="Pharmacy access"
+    title="One location. One connected plan."
+    body="Book a consultation and see what it is like when your evaluation, your prescription and your follow-up are not scattered across three unrelated companies."
+  />
+  <LocationBlock />
+</Base>
+
+<style>
+  .vx-phero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+
+  .vx-open__text {
+    margin: 0;
+    font-size: clamp(1.15rem, 1.2vw + 0.95rem, 1.4rem);
+    line-height: 1.7;
+    color: var(--color-slate);
+  }
+  .vx-open__pull {
+    margin: 2rem 0 0;
+    padding-left: 1.4rem;
+    border-left: 2px solid var(--color-gold-500);
+    font-family: var(--font-head);
+    font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+    line-height: 1.35;
+    color: var(--color-ink);
+  }
+
+  /* ---- flow ---- */
+  .vx-pflow {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-midnight-900);
+  }
+  .vx-pflow__inner {
+    position: relative;
+    z-index: 1;
+  }
+  .vx-pflow__list {
+    list-style: none;
+    margin: 3rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.85rem;
+  }
+  .vx-pflow__item {
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+    padding: 1.4rem 1.25rem;
+    border: 1px solid color-mix(in srgb, var(--color-gold-400) 24%, transparent);
+    border-radius: var(--vx-radius);
+    background: color-mix(in srgb, var(--color-midnight-700) 65%, transparent);
+    transition: border-color var(--vx-dur) var(--vx-ease);
+  }
+  .vx-pflow__item:hover {
+    border-color: color-mix(in srgb, var(--color-gold-400) 60%, transparent);
+  }
+  .vx-pflow__n {
+    font-family: var(--font-ui);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--color-gold-500);
+  }
+  .vx-pflow__label {
+    font-family: var(--font-head);
+    font-size: 1.02rem;
+    line-height: 1.25;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-ivory);
+  }
+
+  /* ---- matters ---- */
+  .vx-matters__inner {
+    display: grid;
+    gap: 3rem;
+    align-items: start;
+  }
+  .vx-matters__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem;
+  }
+  .vx-matters__list li {
+    display: grid;
+    gap: 0.4rem;
+    padding-left: 1.5rem;
+    border-left: 1px solid color-mix(in srgb, var(--color-gold-700) 40%, transparent);
+  }
+  .vx-matters__k {
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-gold-900);
+  }
+  .vx-matters__v {
+    color: var(--color-slate);
+    line-height: 1.65;
+  }
+
+  /* ---- regulatory ---- */
+  .vx-reg {
+    background: var(--color-bone);
+  }
+  .vx-reg__list {
+    list-style: none;
+    margin: 3rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .vx-reg__list li {
+    display: grid;
+    gap: 0.5rem;
+    padding: 1.6rem 1.7rem;
+    background: var(--color-paper);
+    border: 1px solid color-mix(in srgb, var(--color-ink) 11%, transparent);
+    border-radius: var(--vx-radius);
+  }
+  .vx-reg__k {
+    font-family: var(--font-head);
+    font-size: 1.15rem;
+    line-height: 1.3;
+    color: var(--color-ink);
+  }
+  .vx-reg__v {
+    color: var(--color-slate);
+    line-height: 1.65;
+  }
+  .vx-reg__note {
+    margin: 2rem 0 0;
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    color: var(--color-slate);
+  }
+
+  @media (min-width: 900px) {
+    .vx-pflow__list {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .vx-matters__inner {
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 4rem;
+    }
+  }
+  @media (min-width: 1180px) {
+    .vx-pflow__list {
+      grid-template-columns: repeat(6, 1fr);
+    }
+  }
+</style>

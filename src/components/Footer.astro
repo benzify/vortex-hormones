@@ -1,0 +1,179 @@
+---
+import Logo from './Logo.astro';
+import { site, footerNav, medicalDisclaimer } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="vx-footer on-dark">
+  <div class="vx-container vx-footer__top">
+    <div class="vx-footer__brand">
+      <Logo size={38} />
+      <p class="vx-footer__tag">
+        Physician-directed hormone optimization, advanced laboratory testing and personalized
+        treatment for men and women in Cumming, Georgia.
+      </p>
+
+      <address class="vx-footer__nap">
+        <a class="vx-footer__nap-line" href={site.address.directionsUrl} target="_blank" rel="noopener noreferrer">
+          <span>{site.address.street}</span>
+          <span>{site.address.city}, {site.address.region} {site.address.postal}</span>
+        </a>
+        <a class="vx-footer__phone" href={site.phone.href}>{site.phone.display}</a>
+      </address>
+
+      <div class="vx-footer__actions">
+        <a class="vx-btn vx-btn--gold vx-btn--sm" href={site.cta.primary.href}>Book a Consultation</a>
+        <a class="vx-btn vx-btn--ghost vx-btn--sm" href={site.phone.href}>Call Vortex</a>
+        <a
+          class="vx-btn vx-btn--ghost vx-btn--sm"
+          href={site.address.directionsUrl}
+          target="_blank"
+          rel="noopener noreferrer">Get Directions</a
+        >
+      </div>
+    </div>
+
+    <nav class="vx-footer__cols" aria-label="Footer">
+      <div class="vx-footer__col">
+        <h2 class="vx-footer__heading">Care</h2>
+        <ul>
+          {footerNav.care.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        </ul>
+      </div>
+      <div class="vx-footer__col">
+        <h2 class="vx-footer__heading">Practice</h2>
+        <ul>
+          {footerNav.practice.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        </ul>
+      </div>
+      <div class="vx-footer__col">
+        <h2 class="vx-footer__heading">Legal</h2>
+        <ul>
+          {footerNav.legal.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        </ul>
+      </div>
+    </nav>
+  </div>
+
+  <div class="vx-container">
+    <hr class="vx-rule vx-footer__rule" />
+    <div class="vx-footer__legal">
+      <p class="vx-footer__disclaimer">{medicalDisclaimer}</p>
+      <p class="vx-footer__copy">
+        &copy; {year} {site.name}. All rights reserved. Serving Cumming, {site.address.county} and
+        North Georgia.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .vx-footer {
+    padding-block: clamp(3.5rem, 6vw, 5.5rem) 2.5rem;
+    position: relative;
+  }
+  .vx-footer__top {
+    display: grid;
+    gap: 3rem;
+    align-items: start;
+  }
+  .vx-footer__brand {
+    color: var(--color-ivory);
+    max-width: 44ch;
+  }
+  .vx-footer__tag {
+    margin-top: 1.25rem;
+    color: color-mix(in srgb, var(--color-ivory) 78%, transparent);
+  }
+  .vx-footer__nap {
+    margin-top: 1.5rem;
+    font-style: normal;
+    display: grid;
+    gap: 0.4rem;
+    justify-items: start;
+  }
+  .vx-footer__nap-line {
+    display: grid;
+    color: color-mix(in srgb, var(--color-ivory) 88%, transparent);
+    text-decoration: none;
+    line-height: 1.5;
+  }
+  .vx-footer__nap-line:hover {
+    color: var(--color-gold-400);
+  }
+  .vx-footer__phone {
+    font-family: var(--font-head);
+    font-size: 1.35rem;
+    letter-spacing: 0.06em;
+    color: var(--color-gold-400);
+    text-decoration: none;
+  }
+  .vx-footer__phone:hover {
+    color: var(--color-gold-200);
+  }
+  .vx-footer__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+  }
+
+  .vx-footer__cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 2rem;
+  }
+  .vx-footer__heading {
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-gold-400);
+    margin-bottom: 1rem;
+  }
+  .vx-footer__col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.55rem;
+  }
+  .vx-footer__col a {
+    font-family: var(--font-ui);
+    font-size: 0.88rem;
+    color: color-mix(in srgb, var(--color-ivory) 80%, transparent);
+    text-decoration: none;
+    transition: color var(--vx-dur) var(--vx-ease);
+  }
+  .vx-footer__col a:hover {
+    color: var(--color-gold-400);
+  }
+
+  .vx-footer__rule {
+    margin-block: 3rem 2rem;
+  }
+  .vx-footer__legal {
+    display: grid;
+    gap: 1rem;
+  }
+  .vx-footer__disclaimer,
+  .vx-footer__copy {
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    line-height: 1.65;
+    color: color-mix(in srgb, var(--color-ivory) 62%, transparent);
+    max-width: 90ch;
+  }
+
+  @media (min-width: 900px) {
+    .vx-footer__top {
+      grid-template-columns: 1.1fr 1.4fr;
+      gap: 4rem;
+    }
+    .vx-footer__legal {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

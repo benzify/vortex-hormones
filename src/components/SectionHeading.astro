@@ -1,0 +1,50 @@
+---
+export interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  align?: 'left' | 'center';
+  /** Heading level. Sections default to h2. */
+  as?: 'h2' | 'h3';
+  /**
+   * Applied to the heading element so a wrapping <section> can point
+   * aria-labelledby at the real, visible heading rather than a hidden copy.
+   */
+  id?: string;
+  class?: string;
+}
+const {
+  eyebrow,
+  title,
+  lead,
+  align = 'left',
+  as: Tag = 'h2',
+  id,
+  class: className = '',
+} = Astro.props;
+---
+
+<div class={`vx-sh vx-sh--${align} ${className}`} data-reveal>
+  {eyebrow && <p class="vx-eyebrow">{eyebrow}</p>}
+  <Tag class="vx-h2 vx-sh__title" id={id}>{title}</Tag>
+  {lead && <p class="vx-lead vx-sh__lead">{lead}</p>}
+</div>
+
+<style>
+  .vx-sh {
+    display: grid;
+    gap: 1rem;
+    max-width: 62ch;
+  }
+  .vx-sh--center {
+    margin-inline: auto;
+    justify-items: center;
+    text-align: center;
+  }
+  .vx-sh__title {
+    margin: 0;
+  }
+  .vx-sh__lead {
+    margin: 0;
+  }
+</style>

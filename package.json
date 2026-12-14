@@ -1,0 +1,25 @@
+{
+  "name": "vortex-hormones-website",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vortex Hormones — vortexhormones.com. Physician-directed hormone optimization in Cumming, Georgia.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "lint": "astro check"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.10",
+    "@astrojs/sitemap": "^3.7.3",
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "^5.18.2",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5.9.3"
+  }
+}

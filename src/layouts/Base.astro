@@ -1,0 +1,155 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+
+export interface Props {
+  title: string;
+  description: string;
+  /** Path only, e.g. "/men". Used for the canonical URL. */
+  path?: string;
+  /** Extra JSON-LD objects to merge into the graph. */
+  schema?: Record<string, unknown>[];
+  ogType?: string;
+  /** Keep the page out of search results (e.g. post-submission pages). */
+  noindex?: boolean;
+}
+
+const { title, description, path, schema = [], ogType = 'website', noindex = false } = Astro.props;
+
+const canonicalPath = path ?? (Astro.url.pathname.replace(/\/+$/, '') || '/');
+const canonical = new URL(canonicalPath, site.url).href;
+const ogImage = new URL('/og-vortex-hormones.png', site.url).href;
+
+/* ---- Organisation-level structured data, emitted on every page ---- */
+const clinicSchema = {
+  '@type': 'MedicalClinic',
+  '@id': `${site.url}/#clinic`,
+  name: site.name,
+  url: site.url,
+  telephone: site.phone.e164,
+  description: site.tagline,
+  medicalSpecialty: ['Endocrine', 'PrimaryCare'],
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    addressRegion: site.address.region,
+    postalCode: site.address.postal,
+    addressCountry: site.address.country,
+  },
+  areaServed: [
+    { '@type': 'City', name: 'Cumming' },
+    { '@type': 'AdministrativeArea', name: 'Forsyth County' },
+    { '@type': 'City', name: 'Alpharetta' },
+    { '@type': 'City', name: 'Johns Creek' },
+    { '@type': 'City', name: 'Suwanee' },
+  ],
+  availableService: [
+    { '@type': 'MedicalTherapy', name: 'Hormone Replacement Therapy' },
+    { '@type': 'MedicalTherapy', name: 'Testosterone Replacement Therapy' },
+    { '@type': 'MedicalTherapy', name: 'Medical Weight Management' },
+    { '@type': 'MedicalTherapy', name: 'Peptide Therapy' },
+  ],
+};
+
+const websiteSchema = {
+  '@type': 'WebSite',
+  '@id': `${site.url}/#website`,
+  url: site.url,
+  name: site.name,
+  publisher: { '@id': `${site.url}/#clinic` },
+};
+
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [clinicSchema, websiteSchema, ...schema],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#10172b" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <meta name="geo.region" content="US-GA" />
+    <meta name="geo.placename" content="Cumming, Georgia" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap"
+    />
+
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(graph)} />
+  </head>
+
+  <body>
+    <a class="vx-skip" href="#main">Skip to main content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      // Scroll reveal.
+      //
+      // Content is visible by default in the markup: the hiding class is added
+      // by JS, so if this script never runs nothing is hidden. On top of that
+      // there is a failsafe timer below, because an animation is never worth
+      // the risk of a blank page — if the observer has not revealed an element
+      // shortly after load, we reveal it unconditionally.
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const items = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+
+      const revealAll = () => items.forEach((el) => el.classList.add('is-visible'));
+
+      if (reduce || !('IntersectionObserver' in window)) {
+        revealAll();
+      } else {
+        items.forEach((el) => el.classList.add('vx-reveal'));
+
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.06 }
+        );
+        items.forEach((el) => io.observe(el));
+
+        // Failsafe: anything still hidden after 2s gets shown regardless.
+        window.setTimeout(revealAll, 2000);
+      }
+    </script>
+  </body>
+</html>

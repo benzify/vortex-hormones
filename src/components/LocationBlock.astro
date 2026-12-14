@@ -1,0 +1,111 @@
+---
+import { site } from '../data/site';
+---
+
+<section class="vx-section vx-loc" id="location" aria-labelledby="location-title">
+  <div class="vx-container vx-loc__inner">
+    <div class="vx-loc__copy">
+      <p class="vx-eyebrow">Visit us</p>
+      <h2 class="vx-h2 vx-loc__title" id="location-title">A real practice, at a real address.</h2>
+      <p class="vx-loc__text">
+        Vortex Hormones is located in Cumming, Georgia, serving {site.address.county} and the
+        surrounding North Georgia communities — including Alpharetta, Johns Creek, Suwanee and
+        Dawsonville.
+      </p>
+
+      <address class="vx-loc__address">
+        <span class="vx-loc__street">{site.address.street}</span>
+        <span class="vx-loc__city">{site.address.city}, {site.address.region} {site.address.postal}</span>
+        <a class="vx-loc__phone" href={site.phone.href}>{site.phone.display}</a>
+      </address>
+
+      <div class="vx-loc__actions">
+        <a class="vx-btn vx-btn--gold" href={site.phone.href}>Call Vortex</a>
+        <a
+          class="vx-btn vx-btn--ghost"
+          href={site.address.directionsUrl}
+          target="_blank"
+          rel="noopener noreferrer">Get Directions</a
+        >
+        <a class="vx-btn vx-btn--ghost" href="/contact">Book a Consultation</a>
+      </div>
+    </div>
+
+    <div class="vx-loc__map">
+      <iframe
+        src={site.address.mapEmbedUrl}
+        title={`Map showing Vortex Hormones at ${site.address.oneLine}`}
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        width="600"
+        height="450"></iframe>
+    </div>
+  </div>
+</section>
+
+<style>
+  .vx-loc__inner {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+  .vx-loc__title {
+    margin: 1rem 0 0;
+  }
+  .vx-loc__text {
+    margin: 1.25rem 0 0;
+    color: var(--color-slate);
+    line-height: 1.7;
+    max-width: 52ch;
+  }
+  .vx-loc__address {
+    display: grid;
+    gap: 0.25rem;
+    margin-top: 2rem;
+    font-style: normal;
+  }
+  .vx-loc__street,
+  .vx-loc__city {
+    font-family: var(--font-head);
+    font-size: 1.3rem;
+    line-height: 1.35;
+  }
+  .vx-loc__phone {
+    margin-top: 0.6rem;
+    font-family: var(--font-head);
+    font-size: 1.6rem;
+    letter-spacing: 0.04em;
+    color: var(--color-gold-900);
+    text-decoration: none;
+  }
+  .vx-loc__phone:hover {
+    text-decoration: underline;
+  }
+  .vx-loc__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: 2rem;
+  }
+
+  .vx-loc__map {
+    border-radius: var(--vx-radius-lg);
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
+    box-shadow: 0 22px 50px -30px rgba(10, 15, 31, 0.5);
+    background: var(--color-bone);
+  }
+  .vx-loc__map iframe {
+    display: block;
+    width: 100%;
+    height: clamp(300px, 42vw, 460px);
+    border: 0;
+  }
+
+  @media (min-width: 940px) {
+    .vx-loc__inner {
+      grid-template-columns: 1fr 1.05fr;
+      gap: 4rem;
+    }
+  }
+</style>

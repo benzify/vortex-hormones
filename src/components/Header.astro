@@ -1,0 +1,610 @@
+---
+import Logo from './Logo.astro';
+import { site, primaryNav } from '../data/site';
+
+const current = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isActive = (href: string) => {
+  const clean = href.split('#')[0].replace(/\/+$/, '') || '/';
+  return clean === '/' ? current === '/' : current === clean || current.startsWith(clean + '/');
+};
+
+// "Home" is the logo on desktop; drop it from the horizontal bar.
+const barNav = primaryNav.filter((i) => i.href !== '/');
+---
+
+<header class="vx-header" id="site-header" data-header>
+  <div class="vx-header__inner vx-container">
+    <a href="/" class="vx-header__brand" aria-label="Vortex Hormones — home">
+      <Logo size={34} />
+    </a>
+
+    <nav class="vx-nav" aria-label="Primary">
+      <ul class="vx-nav__list">
+        {
+          barNav.map((item) =>
+            item.children ? (
+              <li class="vx-nav__item vx-nav__item--has-menu" data-dropdown>
+                <button
+                  type="button"
+                  class="vx-nav__link vx-nav__toggle"
+                  aria-expanded="false"
+                  aria-haspopup="true"
+                  data-dropdown-btn
+                >
+                  {item.label}
+                  <svg class="vx-nav__chev" viewBox="0 0 12 8" aria-hidden="true" focusable="false">
+                    <path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                  </svg>
+                </button>
+                <div class="vx-drop" data-dropdown-panel hidden>
+                  <ul class="vx-drop__list">
+                    <li>
+                      <a class="vx-drop__link vx-drop__link--all" href={item.href}>
+                        <span class="vx-drop__label">All {item.label}&rsquo;s Care</span>
+                        <span class="vx-drop__blurb">Overview of every program for {item.label.toLowerCase()}.</span>
+                      </a>
+                    </li>
+                    {item.children.map((child) => (
+                      <li>
+                        <a class="vx-drop__link" href={child.href}>
+                          <span class="vx-drop__label">{child.label}</span>
+                          {child.blurb && <span class="vx-drop__blurb">{child.blurb}</span>}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            ) : (
+              <li class="vx-nav__item">
+                <a
+                  class="vx-nav__link"
+                  href={item.href}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            )
+          )
+        }
+      </ul>
+    </nav>
+
+    <div class="vx-header__actions">
+      <a class="vx-header__phone" href={site.phone.href}>
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" class="vx-header__phone-icon">
+          <path
+            d="M3.7 1.5 5.2 1a1 1 0 0 1 1.2.6l.8 2a1 1 0 0 1-.3 1.1l-1 .8a9 9 0 0 0 3.6 3.6l.8-1a1 1 0 0 1 1.1-.3l2 .8a1 1 0 0 1 .6 1.2l-.5 1.5a1.2 1.2 0 0 1-1.4.8C7.8 10.9 5.1 8.2 2.9 2.9a1.2 1.2 0 0 1 .8-1.4Z"
+            fill="currentColor"
+          />
+        </svg>
+        <span>{site.phone.display}</span>
+      </a>
+      <a class="vx-btn vx-btn--gold vx-btn--sm vx-header__cta" href={site.cta.primary.href}>
+        Book a Consultation
+      </a>
+
+      <button
+        type="button"
+        class="vx-burger"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-burger
+      >
+        <span class="sr-only">Open menu</span>
+        <span class="vx-burger__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ------------------------------------------------ mobile menu ---- -->
+<div class="vx-mobile on-dark" id="mobile-menu" data-mobile hidden>
+  <div class="vx-mobile__head vx-container">
+    <a href="/" class="vx-mobile__brand" aria-label="Vortex Hormones — home">
+      <Logo size={30} />
+    </a>
+    <button type="button" class="vx-mobile__close" data-close>
+      <span class="sr-only">Close menu</span>
+      <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <path d="M4 4l12 12M16 4 4 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" />
+      </svg>
+    </button>
+  </div>
+
+  <nav class="vx-mobile__nav vx-container" aria-label="Mobile">
+    <ul class="vx-mobile__list">
+      {
+        primaryNav.map((item) =>
+          item.children ? (
+            <li class="vx-mobile__item">
+              <details class="vx-mobile__details">
+                <summary class="vx-mobile__summary">
+                  {item.label}
+                  <svg viewBox="0 0 12 8" aria-hidden="true" focusable="false" class="vx-mobile__chev">
+                    <path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                  </svg>
+                </summary>
+                <ul class="vx-mobile__sub">
+                  <li>
+                    <a href={item.href}>All {item.label}&rsquo;s Care</a>
+                  </li>
+                  {item.children.map((child) => (
+                    <li>
+                      <a href={child.href}>{child.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            </li>
+          ) : (
+            <li class="vx-mobile__item">
+              <a
+                class="vx-mobile__link"
+                href={item.href}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          )
+        )
+      }
+    </ul>
+
+    <div class="vx-mobile__cta">
+      <a class="vx-btn vx-btn--gold" href={site.cta.primary.href}>Book a Consultation</a>
+      <a class="vx-btn vx-btn--ghost" href={site.phone.href}>Call {site.phone.display}</a>
+    </div>
+
+    <address class="vx-mobile__address">
+      {site.address.street}<br />
+      {site.address.city}, {site.address.region} {site.address.postal}
+    </address>
+  </nav>
+</div>
+
+<style>
+  .vx-header {
+    position: sticky;
+    top: 0;
+    z-index: 80;
+    background: color-mix(in srgb, var(--color-paper) 88%, transparent);
+    backdrop-filter: saturate(140%) blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: background var(--vx-dur) var(--vx-ease),
+      border-color var(--vx-dur) var(--vx-ease),
+      box-shadow var(--vx-dur) var(--vx-ease);
+  }
+  .vx-header[data-scrolled] {
+    background: color-mix(in srgb, var(--color-paper) 97%, transparent);
+    border-bottom-color: color-mix(in srgb, var(--color-ink) 10%, transparent);
+    box-shadow: 0 10px 30px -24px rgba(10, 15, 31, 0.6);
+  }
+
+  .vx-header__inner {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    min-height: var(--vx-header-h);
+  }
+
+  .vx-header__brand {
+    color: var(--color-ink);
+    text-decoration: none;
+    flex: none;
+  }
+
+  /* ---- desktop nav ---- */
+  .vx-nav {
+    display: none;
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .vx-nav__list {
+    display: flex;
+    align-items: center;
+    gap: 0.15rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .vx-nav__item {
+    position: relative;
+  }
+  .vx-nav__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.55rem 0.6rem;
+    font-family: var(--font-ui);
+    font-size: 0.715rem;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+    text-decoration: none;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color var(--vx-dur) var(--vx-ease);
+  }
+  .vx-nav__link::after {
+    content: '';
+    position: absolute;
+    left: 0.6rem;
+    right: 0.6rem;
+    bottom: 0.28rem;
+    height: 1px;
+    background: var(--color-gold-700);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--vx-dur) var(--vx-ease);
+  }
+  .vx-nav__link:hover,
+  .vx-nav__link[aria-current='page'] {
+    color: var(--color-gold-900);
+  }
+  .vx-nav__link:hover::after,
+  .vx-nav__link[aria-current='page']::after,
+  .vx-nav__toggle[aria-expanded='true']::after {
+    transform: scaleX(1);
+  }
+  .vx-nav__chev {
+    width: 9px;
+    height: 6px;
+    transition: transform var(--vx-dur) var(--vx-ease);
+  }
+  .vx-nav__toggle[aria-expanded='true'] .vx-nav__chev {
+    transform: rotate(180deg);
+  }
+
+  /* ---- dropdown ---- */
+  .vx-drop {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 330px;
+    background: #fff;
+    border: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
+    border-radius: var(--vx-radius);
+    box-shadow: 0 26px 60px -30px rgba(10, 15, 31, 0.55);
+    padding: 0.5rem;
+    z-index: 90;
+  }
+  /* Invisible bridge across the 0.5rem gap between the trigger and the panel.
+     Without it the pointer leaves the <li> on the way down, mouseleave fires,
+     and the menu shuts before you can reach an item. Extends sideways too so
+     a diagonal approach toward the panel's outer links stays "inside". */
+  .vx-drop::before {
+    content: '';
+    position: absolute;
+    top: -0.75rem;
+    left: -1rem;
+    right: -1rem;
+    height: 1rem;
+  }
+  .vx-drop[hidden] {
+    display: none;
+  }
+  .vx-drop__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .vx-drop__link {
+    display: block;
+    padding: 0.6rem 0.75rem;
+    border-radius: var(--vx-radius-sm);
+    text-decoration: none;
+    color: var(--color-ink);
+    transition: background var(--vx-dur) var(--vx-ease);
+  }
+  .vx-drop__link:hover {
+    background: var(--color-bone);
+  }
+  .vx-drop__link--all {
+    border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 9%, transparent);
+    border-radius: var(--vx-radius-sm) var(--vx-radius-sm) 0 0;
+    margin-bottom: 0.25rem;
+  }
+  .vx-drop__label {
+    display: block;
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .vx-drop__blurb {
+    display: block;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: var(--color-slate);
+    margin-top: 0.15rem;
+  }
+
+  /* ---- actions ---- */
+  .vx-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-left: auto;
+    flex: none;
+  }
+  .vx-header__phone {
+    display: none;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--color-ink);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .vx-header__phone:hover {
+    color: var(--color-gold-900);
+  }
+  .vx-header__phone-icon {
+    width: 14px;
+    height: 14px;
+    color: var(--color-gold-700);
+  }
+  .vx-header__cta {
+    display: none;
+  }
+
+  /* ---- burger ---- */
+  .vx-burger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    background: none;
+    border: 1px solid color-mix(in srgb, var(--color-ink) 18%, transparent);
+    border-radius: 999px;
+    cursor: pointer;
+    color: var(--color-ink);
+  }
+  .vx-burger__bars {
+    display: grid;
+    gap: 4px;
+    width: 18px;
+  }
+  .vx-burger__bars i {
+    display: block;
+    height: 1.5px;
+    background: currentColor;
+    border-radius: 2px;
+  }
+
+  @media (min-width: 640px) {
+    .vx-header__phone {
+      display: inline-flex;
+    }
+  }
+  @media (min-width: 1180px) {
+    .vx-nav {
+      display: flex;
+    }
+    .vx-header__cta {
+      display: inline-flex;
+    }
+    .vx-burger {
+      display: none;
+    }
+  }
+
+  /* ---- mobile panel ---- */
+  .vx-mobile {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: 3rem;
+  }
+  .vx-mobile[hidden] {
+    display: none;
+  }
+  .vx-mobile__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--vx-header-h);
+  }
+  .vx-mobile__brand {
+    color: var(--color-ivory);
+    text-decoration: none;
+  }
+  .vx-mobile__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--color-gold-400) 40%, transparent);
+    background: none;
+    color: var(--color-ivory);
+    cursor: pointer;
+  }
+  .vx-mobile__close svg {
+    width: 18px;
+    height: 18px;
+  }
+  .vx-mobile__list {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+  }
+  .vx-mobile__item {
+    border-bottom: 1px solid color-mix(in srgb, var(--color-gold-400) 18%, transparent);
+  }
+  .vx-mobile__link,
+  .vx-mobile__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 0;
+    font-family: var(--font-head);
+    font-size: 1.35rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ivory);
+    text-decoration: none;
+    cursor: pointer;
+    list-style: none;
+  }
+  .vx-mobile__summary::-webkit-details-marker {
+    display: none;
+  }
+  .vx-mobile__chev {
+    width: 13px;
+    height: 9px;
+    color: var(--color-gold-400);
+    transition: transform var(--vx-dur) var(--vx-ease);
+  }
+  .vx-mobile__details[open] .vx-mobile__chev {
+    transform: rotate(180deg);
+  }
+  .vx-mobile__sub {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0 0 0 0.25rem;
+    border-left: 1px solid color-mix(in srgb, var(--color-gold-400) 35%, transparent);
+  }
+  .vx-mobile__sub a {
+    display: block;
+    padding: 0.6rem 0 0.6rem 1rem;
+    font-family: var(--font-ui);
+    font-size: 0.92rem;
+    color: color-mix(in srgb, var(--color-ivory) 85%, transparent);
+    text-decoration: none;
+  }
+  .vx-mobile__sub a:hover {
+    color: var(--color-gold-400);
+  }
+  .vx-mobile__cta {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+  .vx-mobile__address {
+    margin-top: 2rem;
+    font-style: normal;
+    line-height: 1.6;
+    color: color-mix(in srgb, var(--color-ivory) 72%, transparent);
+  }
+
+  @media (min-width: 1180px) {
+    .vx-mobile {
+      display: none !important;
+    }
+  }
+</style>
+
+<script>
+  // ---------- sticky shadow ----------
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const onScroll = () => {
+    if (!header) return;
+    if (window.scrollY > 8) header.setAttribute('data-scrolled', '');
+    else header.removeAttribute('data-scrolled');
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // ---------- desktop dropdowns ----------
+  const dropdowns = Array.from(document.querySelectorAll<HTMLElement>('[data-dropdown]'));
+
+  const closeAll = (except?: HTMLElement) => {
+    dropdowns.forEach((d) => {
+      if (d === except) return;
+      d.querySelector('[data-dropdown-btn]')?.setAttribute('aria-expanded', 'false');
+      d.querySelector('[data-dropdown-panel]')?.setAttribute('hidden', '');
+    });
+  };
+
+  dropdowns.forEach((drop) => {
+    const btn = drop.querySelector<HTMLButtonElement>('[data-dropdown-btn]');
+    const panel = drop.querySelector<HTMLElement>('[data-dropdown-panel]');
+    if (!btn || !panel) return;
+
+    let closeTimer = 0;
+
+    const open = () => {
+      closeAll(drop);
+      btn.setAttribute('aria-expanded', 'true');
+      panel.removeAttribute('hidden');
+    };
+    const close = () => {
+      btn.setAttribute('aria-expanded', 'false');
+      panel.setAttribute('hidden', '');
+    };
+
+    btn.addEventListener('click', () => {
+      clearTimeout(closeTimer);
+      btn.getAttribute('aria-expanded') === 'true' ? close() : open();
+    });
+
+    // Closing on a bare mouseleave makes these menus almost unusable: any
+    // wobble outside the <li> on the way to an item kills them. Hold the
+    // menu open briefly so the pointer has time to arrive, and cancel that
+    // countdown the moment it comes back.
+    drop.addEventListener('mouseenter', () => {
+      clearTimeout(closeTimer);
+      open();
+    });
+    drop.addEventListener('mouseleave', () => {
+      clearTimeout(closeTimer);
+      closeTimer = window.setTimeout(close, 320);
+    });
+
+    drop.addEventListener('focusout', (e) => {
+      if (!drop.contains(e.relatedTarget as Node)) close();
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!(e.target as Element)?.closest('[data-dropdown]')) closeAll();
+  });
+
+  // ---------- mobile menu ----------
+  const burger = document.querySelector<HTMLButtonElement>('[data-burger]');
+  const mobile = document.querySelector<HTMLElement>('[data-mobile]');
+  const closeBtn = mobile?.querySelector<HTMLButtonElement>('[data-close]');
+
+  const setMenu = (open: boolean) => {
+    if (!burger || !mobile) return;
+    burger.setAttribute('aria-expanded', String(open));
+    mobile.toggleAttribute('hidden', !open);
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) mobile.querySelector<HTMLElement>('a, button')?.focus();
+    else burger.focus();
+  };
+
+  burger?.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
+  closeBtn?.addEventListener('click', () => setMenu(false));
+
+  // Close on navigation to a hash on the same page.
+  mobile?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    closeAll();
+    if (mobile && !mobile.hasAttribute('hidden')) setMenu(false);
+  });
+
+  // Reset if the viewport grows past the desktop breakpoint while open.
+  const mq = window.matchMedia('(min-width: 1180px)');
+  mq.addEventListener('change', (e) => {
+    if (e.matches && mobile && !mobile.hasAttribute('hidden')) setMenu(false);
+  });
+</script>

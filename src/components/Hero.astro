@@ -1,0 +1,296 @@
+---
+import { site, trustMarkers, heroOffer, heroVideosEnabled } from '../data/site';
+import HeroVideo from './HeroVideo.astro';
+---
+
+<section
+  class={`vx-hero on-dark${heroVideosEnabled ? ' vx-hero--video' : ''}`}
+  aria-labelledby="hero-title"
+>
+  {heroVideosEnabled ? <HeroVideo slug="home" /> : <div class="vx-aura" aria-hidden="true" />}
+
+  {
+    heroOffer && (
+      <div class="vx-offer-rail">
+        <div class="vx-container vx-offer-rail__inner">
+          <a class="vx-offer" href={heroOffer.href}>
+            <span class="vx-offer__prefix">{heroOffer.prefix}</span>
+            <span class="vx-offer__price">
+              {heroOffer.amount} <span class="vx-offer__cadence">{heroOffer.cadence}</span>
+            </span>
+            <span class="vx-offer__label">{heroOffer.label}</span>
+          </a>
+        </div>
+      </div>
+    )
+  }
+
+  <div class="vx-container vx-hero__inner">
+    <p class="vx-eyebrow vx-hero__eyebrow">Cumming, Georgia &middot; {site.address.county}</p>
+
+    <h1 class="vx-h1 vx-hero__title" id="hero-title">
+      Optimize<br />
+      <em>what matters.</em>
+    </h1>
+
+    <p class="vx-lead vx-hero__lead">
+      Physician-directed hormone optimization, advanced testing and personalized treatment for men
+      and women in Cumming, Georgia.
+    </p>
+
+    <div class="vx-hero__actions">
+      <a class="vx-btn vx-btn--gold" href={site.cta.primary.href}>Book Your Consultation</a>
+      <a class="vx-btn vx-btn--ghost" href={site.cta.secondary.href}>Explore Treatments</a>
+    </div>
+
+    <p class="vx-hero__phone">
+      Or call <a href={site.phone.href}>{site.phone.display}</a>
+    </p>
+  </div>
+
+  <div class="vx-hero__trust">
+    <ul class="vx-container vx-trust__list">
+      {
+        trustMarkers.map((m, i) => (
+          <li class="vx-trust__item" data-reveal style={`--reveal-delay:${i * 90}ms`}>
+            <span class="vx-trust__label">{m.label}</span>
+            <span class="vx-trust__detail">{m.detail}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .vx-hero {
+    position: relative;
+    overflow: hidden;
+    padding-top: clamp(4rem, 9vw, 8rem);
+    background: var(--color-midnight-900);
+  }
+  /* Give the footage room to read as footage rather than as a strip behind
+     the headline, and keep the fold at a sensible height on tall screens. */
+  .vx-hero--video {
+    padding-top: clamp(6rem, 14vw, 11rem);
+  }
+
+  .vx-hero__inner {
+    position: relative;
+    /* Above the video scrim, which sits at z-index 2 inside HeroVideo. */
+    z-index: 3;
+    padding-bottom: clamp(4.5rem, 9vw, 7.5rem);
+    max-width: min(1200px, 92vw);
+  }
+
+  /* ---- offer badge ----
+     Uses the page's existing type pairing: Cinzel for the figure with the
+     same gold gradient as the headline, and the small-caps UI face for the
+     label, so it reads as part of the design rather than a sticker. */
+  /* The badge rides the same container rail as the rest of the page, rather
+     than being positioned off 100vw — vw includes the scrollbar, which put
+     its right edge ~7px outside the container gutter. */
+  .vx-offer-rail {
+    position: relative;
+    z-index: 3;
+    margin-bottom: clamp(1.5rem, 3vw, 2rem);
+  }
+  .vx-offer-rail__inner {
+    display: flex;
+    justify-content: center;
+  }
+
+  .vx-offer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.3rem;
+    width: max-content;
+    margin: 0;
+    padding: 0.9rem 1.6rem;
+    text-decoration: none;
+    border: 1px solid color-mix(in srgb, var(--color-gold-400) 55%, transparent);
+    border-radius: var(--vx-radius);
+    background: color-mix(in srgb, var(--color-midnight-900) 68%, transparent);
+    backdrop-filter: blur(6px);
+    transition:
+      border-color var(--vx-dur) var(--vx-ease),
+      background var(--vx-dur) var(--vx-ease),
+      transform 200ms var(--vx-ease);
+  }
+  .vx-offer:hover {
+    border-color: var(--color-gold-400);
+    background: color-mix(in srgb, var(--color-midnight-900) 85%, transparent);
+    transform: translateY(-2px);
+  }
+
+  /* Sits above the figure so the price is never read as a flat rate. */
+  .vx-offer__prefix {
+    font-family: var(--font-ui);
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--color-ivory) 68%, transparent);
+  }
+
+  .vx-offer__price {
+    font-family: var(--font-head);
+    font-size: clamp(1.5rem, 2.1vw, 1.95rem);
+    line-height: 1.05;
+    letter-spacing: 0.02em;
+    background: linear-gradient(
+      100deg,
+      var(--color-gold-200),
+      var(--color-gold-500) 50%,
+      var(--color-gold-700)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .vx-offer__cadence {
+    font-size: 0.62em;
+    letter-spacing: 0.06em;
+  }
+  .vx-offer__label {
+    font-family: var(--font-ui);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--color-ivory) 82%, transparent);
+  }
+
+  /* From the wide breakpoint it sits in the hero's upper-right corner,
+     flush with the container's right edge. */
+  @media (min-width: 1080px) {
+    .vx-offer-rail {
+      position: absolute;
+      top: clamp(1.75rem, 4vw, 3rem);
+      left: 0;
+      right: 0;
+      margin-bottom: 0;
+    }
+    .vx-offer-rail__inner {
+      justify-content: flex-end;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vx-offer:hover {
+      transform: none;
+    }
+  }
+
+  .vx-hero__eyebrow {
+    margin-bottom: 1.75rem;
+  }
+
+  .vx-hero__title {
+    margin: 0;
+    max-width: 16ch;
+    letter-spacing: 0.01em;
+  }
+  .vx-hero__title em {
+    font-style: normal;
+    background: linear-gradient(100deg, var(--color-gold-200), var(--color-gold-500) 45%, var(--color-gold-700));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .vx-hero__lead {
+    margin: 1.75rem 0 0;
+    max-width: 54ch;
+  }
+
+  .vx-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 2.5rem;
+  }
+
+  .vx-hero__phone {
+    margin-top: 1.5rem;
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    color: color-mix(in srgb, var(--color-ivory) 70%, transparent);
+  }
+  .vx-hero__phone a {
+    color: var(--color-gold-400);
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .vx-hero__phone a:hover {
+    text-decoration: underline;
+  }
+
+  /* ---- trust strip ---- */
+  .vx-hero__trust {
+    position: relative;
+    z-index: 3;
+    background: var(--color-midnight-900);
+    border-top: 1px solid color-mix(in srgb, var(--color-gold-400) 20%, transparent);
+  }
+  .vx-trust__list {
+    list-style: none;
+    /* margin-inline must stay auto: this element also carries .vx-container,
+       and a blanket `margin: 0` here outranks that class (scoped selectors
+       are more specific), which pins the whole strip to the left edge. */
+    margin-block: 0;
+    margin-inline: auto;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .vx-trust__item {
+    display: grid;
+    gap: 0.3rem;
+    padding: 1.35rem 0;
+    text-align: center;
+    justify-items: center;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-gold-400) 14%, transparent);
+  }
+  .vx-trust__item:last-child {
+    border-bottom: 0;
+  }
+  .vx-trust__label {
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-gold-400);
+  }
+  .vx-trust__detail {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: color-mix(in srgb, var(--color-ivory) 76%, transparent);
+    /* Keeps centred lines from stretching into an awkward single wrap. */
+    max-width: 30ch;
+    text-wrap: balance;
+  }
+
+  @media (min-width: 720px) {
+    .vx-trust__list {
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: 2.5rem;
+    }
+    .vx-trust__item:nth-last-child(-n + 2) {
+      border-bottom: 0;
+    }
+  }
+  @media (min-width: 1080px) {
+    .vx-trust__list {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .vx-trust__item {
+      border-bottom: 0;
+      padding-block: 1.75rem;
+    }
+  }
+</style>

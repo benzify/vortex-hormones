@@ -1,0 +1,80 @@
+---
+import Base from './Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CTA from '../components/CTA.astro';
+
+export interface Props {
+  title: string;
+  description: string;
+  path: string;
+  eyebrow?: string;
+  heading: string;
+  lead?: string;
+  updated?: string;
+}
+const { title, description, path, eyebrow = 'Legal', heading, lead, updated } = Astro.props;
+---
+
+<Base title={title} description={description} path={path}>
+  <PageHero eyebrow={eyebrow} title={heading} lead={lead} />
+
+  <section class="vx-section">
+    <div class="vx-narrow vx-prose">
+      {updated && <p class="vx-prose__updated">Last updated: {updated}</p>}
+      <slot />
+    </div>
+  </section>
+
+  <CTA />
+</Base>
+
+<style is:global>
+  .vx-prose h2 {
+    font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+    margin: 3rem 0 1rem;
+  }
+  .vx-prose h2:first-of-type {
+    margin-top: 0;
+  }
+  .vx-prose h3 {
+    font-size: 1.2rem;
+    margin: 2rem 0 0.75rem;
+  }
+  .vx-prose p {
+    margin: 0 0 1.25rem;
+    color: var(--color-slate);
+    line-height: 1.8;
+  }
+  .vx-prose ul,
+  .vx-prose ol {
+    margin: 0 0 1.5rem;
+    padding-left: 1.25rem;
+    color: var(--color-slate);
+    line-height: 1.75;
+  }
+  .vx-prose li {
+    margin-bottom: 0.6rem;
+  }
+  .vx-prose a {
+    color: var(--color-gold-900);
+    text-underline-offset: 3px;
+  }
+  .vx-prose strong {
+    color: var(--color-ink);
+  }
+  .vx-prose__updated {
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-gold-900) !important;
+    margin-bottom: 2.5rem !important;
+  }
+  .vx-prose__note {
+    padding: 1.15rem 1.35rem;
+    border-left: 3px solid var(--color-gold-500);
+    background: color-mix(in srgb, var(--color-gold-500) 8%, transparent);
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+  }
+</style>

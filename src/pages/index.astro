@@ -1,0 +1,305 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import TreatmentTabs from '../components/TreatmentTabs.astro';
+import PharmacyDifference from '../components/PharmacyDifference.astro';
+import CareProcess from '../components/CareProcess.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import TreatmentCard from '../components/TreatmentCard.astro';
+import ProviderCard from '../components/ProviderCard.astro';
+import SymptomGrid from '../components/SymptomGrid.astro';
+import LabTesting from '../components/LabTesting.astro';
+import ComparisonTable from '../components/ComparisonTable.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import LocationBlock from '../components/LocationBlock.astro';
+
+import { site } from '../data/site';
+import { providers } from '../data/providers';
+import { peptides, menCategories, womenCategories } from '../data/treatments';
+import { homeFaqs } from '../data/faqs';
+
+const faqSchema = {
+  '@type': 'FAQPage',
+  '@id': `${site.url}/#faq`,
+  mainEntity: homeFaqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
+const menFeatured = menCategories.filter((c) => c.featured).slice(0, 4);
+const womenFeatured = womenCategories.filter((c) => c.featured).slice(0, 4);
+---
+
+<Base
+  title="Hormone Replacement Therapy in Cumming, GA | Vortex Hormones"
+  description="Physician-directed hormone optimization, TRT and HRT for men and women in Cumming, GA. Advanced lab testing, personalized treatment and on-site pharmacy access. Call 470-239-3974."
+  path="/"
+  schema={[faqSchema]}
+>
+  <Hero />
+  <TreatmentTabs />
+  <PharmacyDifference />
+  <CareProcess />
+
+  <!-- ---------------- men's featured ---------------- -->
+  <section class="vx-section vx-feat" id="men-featured" aria-labelledby="men-featured-title">
+    <div class="vx-container">
+      <div class="vx-feat__head">
+        <SectionHeading id="men-featured-title"
+          eyebrow="For men"
+          title="Men&rsquo;s featured treatments"
+          lead="Evaluation first, then a plan built on what your labs and your history actually show."
+        />
+        <a class="vx-btn vx-btn--ghost vx-feat__all" href="/men">All men&rsquo;s care</a>
+      </div>
+
+      <ul class="vx-feat__grid">
+        {
+          menFeatured.map((c, i) => (
+            <li data-reveal style={`--reveal-delay:${i * 70}ms`}>
+              <a class="vx-feat__card" href={c.href}>
+                <h3 class="vx-h3 vx-feat__title">{c.name}</h3>
+                <p class="vx-feat__body">{c.summary}</p>
+                <span class="vx-feat__more" aria-hidden="true">Learn more</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- ---------------- women's featured ---------------- -->
+  <section class="vx-section vx-feat vx-feat--alt" id="women-featured" aria-labelledby="women-featured-title">
+    <div class="vx-container">
+      <div class="vx-feat__head">
+        <SectionHeading id="women-featured-title"
+          eyebrow="For women"
+          title="Women&rsquo;s featured treatments"
+          lead="Hormonal change is normal. Feeling dismissed about it should not be."
+        />
+        <a class="vx-btn vx-btn--ghost vx-feat__all" href="/women">All women&rsquo;s care</a>
+      </div>
+
+      <ul class="vx-feat__grid">
+        {
+          womenFeatured.map((c, i) => (
+            <li data-reveal style={`--reveal-delay:${i * 70}ms`}>
+              <a class="vx-feat__card" href={c.href}>
+                <h3 class="vx-h3 vx-feat__title">{c.name}</h3>
+                <p class="vx-feat__body">{c.summary}</p>
+                <span class="vx-feat__more" aria-hidden="true">Learn more</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- ---------------- peptides ---------------- -->
+  <section class="vx-section on-dark vx-pept" id="peptides" aria-labelledby="peptides-title">
+    <div class="vx-aura" aria-hidden="true"></div>
+    <div class="vx-container vx-pept__inner">
+      <SectionHeading id="peptides-title"
+        eyebrow="Peptides &amp; cellular optimization"
+        title="Prescription peptide therapies, prescribed the careful way."
+        lead="Available to men and women following medical evaluation. Every one of these is a prescription decision, not a menu selection."
+        align="center"
+      />
+
+      <ul class="vx-pept__grid">
+        {
+          peptides.map((p, i) => (
+            <li data-reveal style={`--reveal-delay:${i * 70}ms`}>
+              <TreatmentCard treatment={p} href="/peptides" />
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="vx-pept__foot">
+        <a class="vx-btn vx-btn--gold" href="/peptides">Explore peptide therapies</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- clinicians ---------------- -->
+  <section class="vx-section vx-team" id="clinicians" aria-labelledby="team-title">
+    <div class="vx-container">
+      <SectionHeading id="team-title"
+        eyebrow="Meet the clinicians"
+        title="Care that a person is accountable for."
+        lead="Vortex is physician-directed. You will know who is reviewing your labs, who is making the treatment decisions, and who to call."
+        align="center"
+      />
+
+      <div class="vx-team__grid">
+        {
+          providers.map((p, i) => (
+            <div data-reveal style={`--reveal-delay:${i * 100}ms`}>
+              <ProviderCard provider={p} />
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="vx-team__foot">
+        <a class="vx-btn vx-btn--ghost" href="/our-physicians">Read full profiles</a>
+      </div>
+    </div>
+  </section>
+
+  <SymptomGrid
+    symptoms={[
+      'Low energy through the day',
+      'Reduced libido',
+      'Changes in body composition',
+      'Poor recovery after training',
+      'Hot flashes or night sweats',
+      'Sleep disruption',
+      'Brain fog or trouble concentrating',
+      'Changes in mood or motivation',
+    ]}
+    title="Could hormones be the reason?"
+    lead="These are the things patients most often describe when they first call us."
+  />
+
+  <LabTesting />
+  <ComparisonTable />
+  <FAQ faqs={homeFaqs} lead="Everything else, answered plainly. If your question isn't here, call us." />
+  <CTA />
+  <LocationBlock />
+</Base>
+
+<style>
+  /* ---- featured category grids ---- */
+  .vx-feat--alt {
+    background: var(--color-bone);
+  }
+  .vx-feat__head {
+    display: grid;
+    gap: 1.5rem;
+    align-items: end;
+    margin-bottom: 3rem;
+  }
+  .vx-feat__all {
+    justify-self: start;
+  }
+  .vx-feat__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .vx-feat__card {
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+    height: 100%;
+    padding: 1.85rem;
+    background: #fff;
+    border: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
+    border-radius: var(--vx-radius-lg);
+    text-decoration: none;
+    color: inherit;
+    transition:
+      transform var(--vx-dur) var(--vx-ease),
+      border-color var(--vx-dur) var(--vx-ease),
+      box-shadow var(--vx-dur) var(--vx-ease);
+  }
+  .vx-feat__card:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--color-gold-500) 50%, transparent);
+    box-shadow: 0 18px 44px -22px rgba(10, 15, 31, 0.35);
+  }
+  .vx-feat__title {
+    margin: 0;
+  }
+  .vx-feat__body {
+    margin: 0;
+    color: var(--color-slate);
+    font-size: 1.02rem;
+    line-height: 1.6;
+  }
+  .vx-feat__more {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-gold-900);
+  }
+
+  /* ---- peptides ---- */
+  .vx-pept {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-midnight-800);
+  }
+  .vx-pept__inner {
+    position: relative;
+    z-index: 1;
+  }
+  .vx-pept__grid {
+    list-style: none;
+    margin: 3rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .vx-pept__grid :global(.vx-tcard__body),
+  .vx-pept__grid :global(.vx-tcard__group) {
+    color: color-mix(in srgb, var(--color-ivory) 76%, transparent);
+  }
+  .vx-pept__foot {
+    display: flex;
+    justify-content: center;
+    margin-top: 3rem;
+  }
+
+  /* ---- team ---- */
+  .vx-team__grid {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .vx-team__foot {
+    display: flex;
+    justify-content: center;
+    margin-top: 2.5rem;
+  }
+
+  @media (min-width: 700px) {
+    .vx-feat__grid,
+    .vx-pept__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1040px) {
+    .vx-feat__head {
+      grid-template-columns: 1fr auto;
+    }
+    .vx-feat__all {
+      justify-self: end;
+    }
+    .vx-feat__grid,
+    .vx-pept__grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .vx-team__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vx-feat__card:hover {
+      transform: none;
+    }
+  }
+</style>

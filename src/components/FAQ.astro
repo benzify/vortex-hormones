@@ -1,0 +1,107 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import type { Faq } from '../data/faqs';
+
+export interface Props {
+  faqs: Faq[];
+  eyebrow?: string;
+  title?: string;
+  lead?: string;
+  id?: string;
+}
+const {
+  faqs,
+  eyebrow = 'FAQ',
+  title = 'Common questions',
+  lead,
+  id = 'faq',
+} = Astro.props;
+---
+
+<section class="vx-section vx-faq" id={id} aria-labelledby={`${id}-title`}>
+  <div class="vx-narrow">
+    <SectionHeading id={`${id}-title`} eyebrow={eyebrow} title={title} lead={lead} align="center" />
+
+    <div class="vx-faq__list">
+      {
+        faqs.map((f, i) => (
+          <details class="vx-faq__item" data-reveal style={`--reveal-delay:${i * 45}ms`}>
+            <summary class="vx-faq__q">
+              <span>{f.q}</span>
+              <span class="vx-faq__icon" aria-hidden="true">
+                <i></i>
+                <i></i>
+              </span>
+            </summary>
+            <div class="vx-faq__a">
+              <p>{f.a}</p>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .vx-faq__list {
+    margin-top: 3rem;
+    border-top: 1px solid color-mix(in srgb, var(--color-ink) 14%, transparent);
+  }
+  .vx-faq__item {
+    border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 14%, transparent);
+  }
+  .vx-faq__q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.35rem 0;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-head);
+    font-size: clamp(1.05rem, 1.3vw, 1.25rem);
+    line-height: 1.35;
+    color: var(--color-ink);
+    transition: color var(--vx-dur) var(--vx-ease);
+  }
+  .vx-faq__q::-webkit-details-marker {
+    display: none;
+  }
+  .vx-faq__q:hover {
+    color: var(--color-gold-900);
+  }
+
+  /* Plus that becomes a minus. */
+  .vx-faq__icon {
+    position: relative;
+    flex: none;
+    width: 18px;
+    height: 18px;
+  }
+  .vx-faq__icon i {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1.5px;
+    background: var(--color-gold-700);
+    transition: transform var(--vx-dur) var(--vx-ease);
+  }
+  .vx-faq__icon i:last-child {
+    transform: rotate(90deg);
+  }
+  .vx-faq__item[open] .vx-faq__icon i:last-child {
+    transform: rotate(0deg);
+  }
+
+  .vx-faq__a {
+    padding-bottom: 1.5rem;
+    max-width: 68ch;
+  }
+  .vx-faq__a p {
+    margin: 0;
+    color: var(--color-slate);
+    line-height: 1.75;
+  }
+</style>

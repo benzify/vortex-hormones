@@ -1,0 +1,108 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import LocationBlock from '../components/LocationBlock.astro';
+import { careSteps } from '../data/treatments';
+import { site } from '../data/site';
+
+const next = careSteps.slice(0, 3);
+---
+
+<Base
+  title="Thank You | Vortex Hormones"
+  description="Your consultation request has been received. Vortex Hormones will be in touch shortly."
+  path="/thank-you"
+  noindex
+>
+  <PageHero
+    eyebrow="Request received"
+    title="Thank you."
+    accent="We'll be in touch."
+    lead="Your consultation request has reached the practice. Someone from the Vortex team will contact you using the method you selected."
+  >
+    <div class="vx-phero__actions">
+      <a class="vx-btn vx-btn--gold" href={site.phone.href}>Call {site.phone.display}</a>
+      <a class="vx-btn vx-btn--ghost" href="/">Back to home</a>
+    </div>
+  </PageHero>
+
+  <section class="vx-section" aria-labelledby="next-title">
+    <div class="vx-container">
+      <h2 class="vx-h2" id="next-title">What happens next</h2>
+      <ol class="vx-next">
+        {
+          next.map((s) => (
+            <li class="vx-next__item">
+              <span class="vx-next__n">{s.n}</span>
+              <span class="vx-next__title">{s.title}</span>
+              <span class="vx-next__body">{s.body}</span>
+            </li>
+          ))
+        }
+      </ol>
+
+      <p class="vx-next__note">
+        If your concern is urgent, please call the practice rather than waiting for a call back. If
+        you are experiencing a medical emergency, call 911.
+      </p>
+    </div>
+  </section>
+
+  <LocationBlock />
+</Base>
+
+<style>
+  .vx-phero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+  .vx-next {
+    list-style: none;
+    margin: 3rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 2rem;
+  }
+  .vx-next__item {
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+    padding-top: 1.5rem;
+    border-top: 1px solid color-mix(in srgb, var(--color-ink) 14%, transparent);
+  }
+  .vx-next__n {
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--color-gold-900);
+  }
+  .vx-next__title {
+    font-family: var(--font-head);
+    font-size: 1.45rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .vx-next__body {
+    color: var(--color-slate);
+    line-height: 1.65;
+  }
+  .vx-next__note {
+    margin-top: 3rem;
+    padding: 1.15rem 1.35rem;
+    border-left: 3px solid var(--color-gold-500);
+    background: color-mix(in srgb, var(--color-gold-500) 8%, transparent);
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--color-slate);
+  }
+  @media (min-width: 860px) {
+    .vx-next {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+    }
+  }
+</style>

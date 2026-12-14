@@ -1,0 +1,96 @@
+---
+import type { Category } from '../data/treatments';
+
+export interface Props {
+  categories: Category[];
+}
+const { categories } = Astro.props;
+
+/** Anchor id from the category href, e.g. "/men#testosterone" -> "testosterone". */
+const anchorOf = (c: Category) => c.href.split('#')[1] ?? c.slug;
+---
+
+<div class="vx-cd">
+  {
+    categories.map((c, i) => (
+      <section class="vx-cd__row" id={anchorOf(c)} data-reveal aria-labelledby={`${anchorOf(c)}-h`}>
+        <div class="vx-cd__index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</div>
+
+        <div class="vx-cd__main">
+          <h2 class="vx-h3 vx-cd__title" id={`${anchorOf(c)}-h`}>{c.name}</h2>
+          <p class="vx-cd__summary">{c.summary}</p>
+        </div>
+
+        <ul class="vx-cd__points">
+          {c.points.map((p) => (
+            <li>{p}</li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .vx-cd {
+    display: grid;
+  }
+  .vx-cd__row {
+    display: grid;
+    gap: 1.25rem;
+    padding-block: clamp(2.25rem, 4vw, 3.25rem);
+    border-top: 1px solid color-mix(in srgb, var(--color-ink) 13%, transparent);
+    scroll-margin-top: calc(var(--vx-header-h) + 2rem);
+  }
+  .vx-cd__row:last-child {
+    border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 13%, transparent);
+  }
+  .vx-cd__index {
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--color-gold-900);
+  }
+  .vx-cd__title {
+    margin: 0 0 0.75rem;
+  }
+  .vx-cd__summary {
+    margin: 0;
+    color: var(--color-slate);
+    line-height: 1.7;
+    max-width: 54ch;
+  }
+  .vx-cd__points {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.65rem;
+    align-content: start;
+  }
+  .vx-cd__points li {
+    position: relative;
+    padding-left: 1.5rem;
+    font-size: 1.02rem;
+    line-height: 1.55;
+    color: var(--color-slate);
+  }
+  .vx-cd__points li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.66em;
+    width: 9px;
+    height: 1px;
+    background: var(--color-gold-700);
+  }
+
+  @media (min-width: 900px) {
+    .vx-cd__row {
+      grid-template-columns: 4rem minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: 2.5rem;
+      align-items: start;
+    }
+  }
+</style>

@@ -1,0 +1,267 @@
+---
+/**
+ * Decorative hero background video.
+ *
+ * Assets are produced by scripts/hero-videos.py into /public/video as
+ *   <slug>.mp4         1920w desktop
+ *   <slug>-mobile.mp4  1280w mobile
+ *   <slug>-poster.jpg  first-paint / reduced-motion still
+ *
+ * Accessibility notes, because a background video is easy to get wrong:
+ *
+ * - The video is decorative: aria-hidden, tabindex -1, no audio track at all.
+ * - WCAG 2.2.2 (Pause, Stop, Hide) applies — this auto-plays, loops, and runs
+ *   well past five seconds alongside other content, so there is a real pause
+ *   control. It is keyboard reachable and labelled, not a decorative flourish.
+ * - prefers-reduced-motion: the video never autoplays and the poster shows
+ *   instead, handled in CSS *and* in JS so we do not merely hide a playing
+ *   element that is still burning battery.
+ * - The scrim is what keeps hero text at AA contrast over arbitrary frames.
+ *
+ * There are deliberately NO <source media="..."> children. Unlike <picture>,
+ * the `media` attribute on a <source> inside <video> is ignored by browsers:
+ * the first playable source always wins, so a mobile-first source list
+ * silently ships the small encode to every desktop visitor. The rendition is
+ * chosen in the script below instead, and preload is "none" so the browser
+ * never fetches a file we are about to replace.
+ *
+ * With JS disabled the poster is what shows — the same graceful outcome as
+ * the reduced-motion path.
+ */
+export interface Props {
+  /** Asset slug, e.g. "home" — matches PAGE_VIDEO_MAP in scripts/hero-videos.py. */
+  slug: string;
+}
+const { slug } = Astro.props;
+
+const base = `/video/${slug}`;
+---
+
+<div class="vx-herovid" data-herovid>
+  <video
+    class="vx-herovid__el"
+    poster={`${base}-poster.jpg`}
+    muted
+    loop
+    playsinline
+    preload="none"
+    aria-hidden="true"
+    tabindex="-1"
+    disablepictureinpicture
+    data-herovid-el
+    data-src-desktop={`${base}.mp4`}
+    data-src-mobile={`${base}-mobile.mp4`}></video>
+
+  <div
+    class="vx-herovid__still"
+    style={`background-image:url(${base}-poster.jpg)`}
+    aria-hidden="true"
+  >
+  </div>
+
+  <button type="button" class="vx-herovid__toggle" data-herovid-toggle aria-pressed="false">
+    <span class="vx-herovid__icon" aria-hidden="true"></span>
+    <span class="vx-herovid__label">Pause background video</span>
+  </button>
+</div>
+
+<style>
+  .vx-herovid {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .vx-herovid__el,
+  .vx-herovid__still {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* Poster still sits under the video: it covers first paint before the
+     video decodes, and becomes the visible layer when playback is stopped. */
+  .vx-herovid__still {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 0;
+  }
+  .vx-herovid__el {
+    z-index: 1;
+    opacity: 1;
+    transition: opacity 400ms var(--vx-ease);
+  }
+  .vx-herovid[data-paused] .vx-herovid__el {
+    opacity: 0;
+  }
+
+  /* Scrim. This is load-bearing: it is what holds hero text at AA contrast
+     over whatever frame happens to be on screen. */
+  .vx-herovid::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(
+        180deg,
+        rgba(10, 15, 31, 0.72) 0%,
+        rgba(10, 15, 31, 0.58) 45%,
+        rgba(10, 15, 31, 0.82) 100%
+      ),
+      radial-gradient(70% 60% at 20% 15%, rgba(212, 175, 55, 0.16), transparent 70%);
+  }
+
+  /* ---- pause control ---- */
+  .vx-herovid__toggle {
+    position: absolute;
+    right: max(1rem, calc((100vw - var(--vx-container)) / 2));
+    bottom: 1.15rem;
+    z-index: 3;
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 40px;
+    padding: 0.5rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--color-gold-400) 55%, transparent);
+    background: color-mix(in srgb, var(--color-midnight-900) 72%, transparent);
+    backdrop-filter: blur(6px);
+    color: var(--color-ivory);
+    font-family: var(--font-ui);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      background var(--vx-dur) var(--vx-ease),
+      border-color var(--vx-dur) var(--vx-ease);
+  }
+  .vx-herovid__toggle:hover {
+    background: var(--color-midnight-900);
+    border-color: var(--color-gold-400);
+  }
+
+  /* Pause bars / play triangle, drawn in CSS so there is no icon payload. */
+  .vx-herovid__icon {
+    width: 9px;
+    height: 11px;
+    flex: none;
+    border-left: 3px solid var(--color-gold-400);
+    border-right: 3px solid var(--color-gold-400);
+  }
+  .vx-herovid[data-paused] .vx-herovid__icon {
+    width: 0;
+    height: 0;
+    border-left: 9px solid var(--color-gold-400);
+    border-right: 0;
+    border-top: 6px solid transparent;
+    border-bottom: 6px solid transparent;
+  }
+
+  .vx-herovid__label {
+    white-space: nowrap;
+  }
+  /* The label is long on purpose for screen readers; visually it is trimmed
+     to just the verb on narrow screens where space is tight. */
+  @media (max-width: 640px) {
+    .vx-herovid__toggle {
+      padding: 0.5rem 0.7rem;
+      right: 1rem;
+    }
+    .vx-herovid__label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vx-herovid__el {
+      display: none;
+    }
+    /* Nothing is moving, so there is nothing to pause. */
+    .vx-herovid__toggle {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-herovid]').forEach((root) => {
+    const video = root.querySelector<HTMLVideoElement>('[data-herovid-el]');
+    const toggle = root.querySelector<HTMLButtonElement>('[data-herovid-toggle]');
+    if (!video || !toggle) return;
+
+    const label = toggle.querySelector<HTMLElement>('.vx-herovid__label')!;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const setPaused = (paused: boolean) => {
+      root.toggleAttribute('data-paused', paused);
+      toggle.setAttribute('aria-pressed', String(paused));
+      label.textContent = paused ? 'Play background video' : 'Pause background video';
+      if (paused) video.pause();
+      else video.play().catch(() => {});
+    };
+
+    // Pick the rendition once, before anything is fetched. Deliberately not
+    // re-evaluated on resize: re-downloading a decorative background because
+    // someone dragged a window edge is not a trade worth making.
+    const pickSource = () => {
+      const mobile = window.matchMedia('(max-width: 767px)').matches;
+      const src = mobile
+        ? video.dataset.srcMobile
+        : video.dataset.srcDesktop;
+      if (src && video.getAttribute('src') !== src) {
+        video.setAttribute('src', src);
+        video.load();
+      }
+    };
+
+    const start = () => {
+      pickSource();
+      video.play().catch(() => setPaused(true));
+    };
+
+    // Reduced motion: never fetch the video at all, just leave the poster up.
+    const applyMotionPreference = () => {
+      if (reduce.matches) {
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+        root.setAttribute('data-paused', '');
+      } else if (!video.getAttribute('src')) {
+        start();
+      }
+    };
+    applyMotionPreference();
+    reduce.addEventListener('change', applyMotionPreference);
+
+    toggle.addEventListener('click', () => {
+      const paused = !root.hasAttribute('data-paused');
+      // First press after a reduced-motion or failed-autoplay start needs the
+      // source attaching before play() can do anything.
+      if (!paused && !video.getAttribute('src')) pickSource();
+      setPaused(paused);
+    });
+
+    // If the browser refuses autoplay, reflect reality in the control rather
+    // than showing "Pause" over a video that never started.
+    video.addEventListener('playing', () => {
+      if (!reduce.matches) setPaused(false);
+    });
+  });
+</script>

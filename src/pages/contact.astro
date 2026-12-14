@@ -1,0 +1,173 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import LeadForm from '../components/LeadForm.astro';
+import LocationBlock from '../components/LocationBlock.astro';
+import { site } from '../data/site';
+
+const breadcrumb = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+    { '@type': 'ListItem', position: 2, name: 'Contact', item: `${site.url}/contact` },
+  ],
+};
+
+const contactSchema = {
+  '@type': 'ContactPage',
+  '@id': `${site.url}/contact#page`,
+  about: { '@id': `${site.url}/#clinic` },
+};
+---
+
+<Base
+  title="Book a Consultation | Vortex Hormones, Cumming GA"
+  description="Book a hormone consultation at Vortex Hormones, 907 Buford Rd #600, Cumming, GA 30041. Call 470-239-3974 or request a call back."
+  path="/contact"
+  schema={[breadcrumb, contactSchema]}
+>
+  <PageHero
+    eyebrow="Contact"
+    title="Book your"
+    accent="consultation."
+    lead="Tell us how to reach you and we will call to get you scheduled. If you would rather speak to someone now, the phone is the fastest route."
+  >
+    <div class="vx-phero__actions">
+      <a class="vx-btn vx-btn--gold" href={site.phone.href}>Call {site.phone.display}</a>
+      <a
+        class="vx-btn vx-btn--ghost"
+        href={site.address.directionsUrl}
+        target="_blank"
+        rel="noopener noreferrer">Get Directions</a
+      >
+    </div>
+  </PageHero>
+
+  <section class="vx-section vx-contact" aria-labelledby="contact-title">
+    <div class="vx-container vx-contact__inner">
+      <div class="vx-contact__form">
+        <h2 class="vx-h2 vx-contact__title" id="contact-title">Request a consultation</h2>
+        <p class="vx-contact__lead">
+          Required fields are marked. We only ask for what we need to reach you.
+        </p>
+        <LeadForm />
+      </div>
+
+      <aside class="vx-contact__side" aria-label="Practice details">
+        <div class="vx-side__card">
+          <h2 class="vx-side__heading">Call us</h2>
+          <a class="vx-side__phone" href={site.phone.href}>{site.phone.display}</a>
+          <p class="vx-side__note">
+            The fastest way to reach the practice. Calling is also the right channel for anything
+            clinical &mdash; please don&rsquo;t put medical details in the form.
+          </p>
+        </div>
+
+        <div class="vx-side__card">
+          <h2 class="vx-side__heading">Visit us</h2>
+          <address class="vx-side__address">
+            {site.address.street}<br />
+            {site.address.city}, {site.address.region} {site.address.postal}
+          </address>
+          <p class="vx-side__note">Serving {site.address.county} and North Georgia.</p>
+          <a
+            class="vx-btn vx-btn--ghost vx-btn--sm"
+            href={site.address.directionsUrl}
+            target="_blank"
+            rel="noopener noreferrer">Get Directions</a
+          >
+        </div>
+
+        <div class="vx-side__card vx-side__card--warn">
+          <h2 class="vx-side__heading">In an emergency</h2>
+          <p class="vx-side__note">
+            This form is not monitored continuously and is not for urgent or emergency concerns. If
+            you are experiencing a medical emergency, call 911 or go to your nearest emergency
+            department.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <LocationBlock />
+</Base>
+
+<style>
+  .vx-phero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+
+  .vx-contact__inner {
+    display: grid;
+    gap: 3rem;
+    align-items: start;
+  }
+  .vx-contact__title {
+    margin: 0;
+  }
+  .vx-contact__lead {
+    margin: 0.9rem 0 2.25rem;
+    color: var(--color-slate);
+  }
+
+  .vx-contact__side {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .vx-side__card {
+    padding: 1.75rem;
+    background: var(--color-bone);
+    border: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
+    border-radius: var(--vx-radius-lg);
+    display: grid;
+    gap: 0.75rem;
+    justify-items: start;
+  }
+  .vx-side__card--warn {
+    background: color-mix(in srgb, #a4302a 6%, var(--color-paper));
+    border-color: color-mix(in srgb, #a4302a 24%, transparent);
+  }
+  .vx-side__heading {
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-gold-900);
+  }
+  .vx-side__phone {
+    font-family: var(--font-head);
+    font-size: clamp(1.6rem, 2.5vw, 2rem);
+    letter-spacing: 0.04em;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .vx-side__phone:hover {
+    color: var(--color-gold-900);
+  }
+  .vx-side__address {
+    font-style: normal;
+    font-family: var(--font-head);
+    font-size: 1.2rem;
+    line-height: 1.45;
+  }
+  .vx-side__note {
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: 0.87rem;
+    line-height: 1.65;
+    color: var(--color-slate);
+  }
+
+  @media (min-width: 980px) {
+    .vx-contact__inner {
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 4rem;
+    }
+  }
+</style>

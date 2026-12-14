@@ -1,0 +1,86 @@
+---
+import Prose from '../layouts/Prose.astro';
+import { site, medicalDisclaimer } from '../data/site';
+
+/* TODO_LEGAL_REVIEW — have counsel review before relying on these terms. */
+---
+
+<Prose
+  title="Terms of Use | Vortex Hormones"
+  description="Terms governing use of the Vortex Hormones website, including medical disclaimer and limitations."
+  path="/terms"
+  heading="Terms of Use"
+  lead="The terms that govern your use of this website."
+  updated="August 2026"
+>
+  <h2>Medical disclaimer</h2>
+  <p class="vx-prose__note">{medicalDisclaimer}</p>
+
+  <h2>No physician–patient relationship</h2>
+  <p>
+    Using this website, reading its content or submitting the consultation request form does not
+    create a physician–patient relationship. That relationship begins only when you are formally
+    accepted as a patient following an evaluation by one of our clinicians.
+  </p>
+
+  <h2>Not for emergencies</h2>
+  <p>
+    This website and its forms are not monitored continuously and must not be used for urgent or
+    emergency medical concerns. If you are experiencing a medical emergency, call 911 or go to your
+    nearest emergency department.
+  </p>
+
+  <h2>Medication and treatment information</h2>
+  <p>
+    Descriptions of treatments and medications on this site are provided for general education. They
+    are not recommendations, and they are not a statement that any particular treatment is available
+    to or appropriate for you. Prescription medications require medical evaluation, are dispensed
+    only pursuant to a valid prescription, and may not be appropriate for every patient.
+  </p>
+  <p>
+    Where a medication is described as a commercially manufactured FDA-approved product, that
+    statement applies to that specific product only. Compounded preparations are not FDA-approved
+    products. The FDA does not approve or license pharmacies.
+  </p>
+
+  <h2>No guaranteed outcomes</h2>
+  <p>
+    Nothing on this site is a promise of any particular result. Individual results vary based on
+    medical history, adherence, physiology and factors outside anyone&rsquo;s control.
+  </p>
+
+  <h2>Accuracy</h2>
+  <p>
+    We aim to keep this site accurate and current, but medical understanding changes and errors are
+    possible. Content may be updated or corrected at any time without notice.
+  </p>
+
+  <h2>Third-party links</h2>
+  <p>
+    This site links to third-party resources such as mapping services. We are not responsible for the
+    content or practices of sites we do not operate.
+  </p>
+
+  <h2>Intellectual property</h2>
+  <p>
+    The content, design and materials on this website are the property of {site.name} unless
+    otherwise noted, and may not be reproduced without permission.
+  </p>
+
+  <h2>Limitation of liability</h2>
+  <p>
+    This website is provided on an &ldquo;as is&rdquo; basis. To the fullest extent permitted by law,
+    {site.name} is not liable for damages arising from your use of, or inability to use, this
+    website.
+  </p>
+
+  <h2>Governing law</h2>
+  <p>These terms are governed by the laws of the State of Georgia.</p>
+
+  <h2>Contact</h2>
+  <p>
+    Questions about these terms can be directed to {site.name}, {site.address.street},{' '}
+    {site.address.city}, {site.address.region} {site.address.postal}, or{' '}
+    <a href={site.phone.href}>{site.phone.display}</a>.
+  </p>
+</Prose>

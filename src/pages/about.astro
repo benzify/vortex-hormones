@@ -1,0 +1,255 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ProviderCard from '../components/ProviderCard.astro';
+import CareProcess from '../components/CareProcess.astro';
+import CTA from '../components/CTA.astro';
+import LocationBlock from '../components/LocationBlock.astro';
+import { site } from '../data/site';
+import { providers } from '../data/providers';
+
+const breadcrumb = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+    { '@type': 'ListItem', position: 2, name: 'About', item: `${site.url}/about` },
+  ],
+};
+
+const principles = [
+  {
+    k: 'Evaluate before you treat',
+    v: 'Laboratory data and a clinical history come first. A questionnaire is not an evaluation, and a symptom is not a diagnosis.',
+  },
+  {
+    k: 'Say what is actually known',
+    v: 'Where evidence is strong, we will tell you. Where it is thin, we will tell you that too, rather than dressing it up as certainty.',
+  },
+  {
+    k: 'Keep the loop closed',
+    v: 'Follow-up testing and clinician review are part of the plan. Clinical oversight does not stop when the prescription is written.',
+  },
+  {
+    k: 'Be reachable',
+    v: 'One location, a phone number that a person answers, and clinicians you can name.',
+  },
+];
+---
+
+<Base
+  title="About Vortex Hormones | Hormone Clinic in Cumming, GA"
+  description="Vortex Hormones is a physician-directed hormone optimization practice in Cumming, Georgia, serving Forsyth County and North Georgia with lab-based evaluation and on-site pharmacy access."
+  path="/about"
+  schema={[breadcrumb]}
+>
+  <PageHero
+    video="about"
+    eyebrow="About Vortex"
+    title="A local practice,"
+    accent="built the careful way."
+    lead="Vortex Hormones provides physician-directed hormone optimization, advanced laboratory testing and personalized treatment for men and women in Cumming, Georgia."
+  >
+    <div class="vx-phero__actions">
+      <a class="vx-btn vx-btn--gold" href={site.cta.primary.href}>Book a Consultation</a>
+      <a class="vx-btn vx-btn--ghost" href={site.phone.href}>Call {site.phone.display}</a>
+    </div>
+  </PageHero>
+
+  <section class="vx-section-tight vx-story">
+    <div class="vx-narrow">
+      <p class="vx-story__text">
+        Hormone care has become a crowded market. Much of it is delivered by companies that describe
+        themselves as technology platforms rather than clinics, where a short online form produces an
+        automatic prescription, a monthly shipment follows, and nobody ever checks whether it worked.
+      </p>
+      <p class="vx-story__text">
+        Vortex was built to work the other way. Treatment follows a medical evaluation and laboratory
+        data. When prescription therapy is appropriate, patients have access to a licensed pharmacy at
+        the same Cumming location. Follow-up testing and clinician monitoring are how the plan gets
+        adjusted over time.
+      </p>
+      <p class="vx-story__pull">
+        Physician-directed care with pharmacy access under one roof.
+      </p>
+    </div>
+  </section>
+
+  <section class="vx-section vx-princ" id="principles" aria-labelledby="princ-title">
+    <div class="vx-container vx-princ__inner">
+      <div>
+        <SectionHeading id="princ-title"
+          eyebrow="How we practise"
+          title="Four commitments."
+          lead="These are the rules the practice is built on, and the reason some things you will find on competitor sites are absent here."
+        />
+      </div>
+
+      <ul class="vx-princ__list">
+        {
+          principles.map((p, i) => (
+            <li data-reveal style={`--reveal-delay:${i * 70}ms`}>
+              <span class="vx-princ__k">{p.k}</span>
+              <span class="vx-princ__v">{p.v}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="vx-section on-dark vx-serve" aria-labelledby="serve-title">
+    <div class="vx-aura" aria-hidden="true"></div>
+    <div class="vx-narrow vx-serve__inner">
+      <p class="vx-eyebrow">Where we serve</p>
+      <h2 class="vx-h2 vx-serve__title" id="serve-title">Cumming, Forsyth County and North Georgia.</h2>
+      <p class="vx-serve__text">
+        Our practice is at {site.address.street} in {site.address.city}, and patients travel to us
+        from across {site.address.county} and the surrounding North Georgia communities — Alpharetta,
+        Johns Creek, Suwanee, Dawsonville, Milton and Gainesville among them. Being local is part of
+        the point: your labs, your prescription and your follow-up are all in one place, at an
+        address you can drive to.
+      </p>
+      <div class="vx-serve__actions">
+        <a class="vx-btn vx-btn--gold" href={site.cta.primary.href}>Book a Consultation</a>
+        <a
+          class="vx-btn vx-btn--ghost"
+          href={site.address.directionsUrl}
+          target="_blank"
+          rel="noopener noreferrer">Get Directions</a
+        >
+      </div>
+    </div>
+  </section>
+
+  <section class="vx-section" aria-labelledby="about-team-title">
+    <div class="vx-container">
+      <SectionHeading id="about-team-title"
+        eyebrow="Clinical team"
+        title="Who you will be working with."
+        align="center"
+      />
+      <div class="vx-team">
+        {
+          providers.map((p, i) => (
+            <div data-reveal style={`--reveal-delay:${i * 100}ms`}>
+              <ProviderCard provider={p} />
+            </div>
+          ))
+        }
+      </div>
+      <div class="vx-team__foot">
+        <a class="vx-btn vx-btn--ghost" href="/our-physicians">Read full profiles</a>
+      </div>
+    </div>
+  </section>
+
+  <CareProcess />
+  <CTA />
+  <LocationBlock />
+</Base>
+
+<style>
+  .vx-phero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+  .vx-story__text {
+    margin: 0 0 1.5rem;
+    font-size: clamp(1.1rem, 1vw + 0.95rem, 1.3rem);
+    line-height: 1.75;
+    color: var(--color-slate);
+  }
+  .vx-story__pull {
+    margin: 2rem 0 0;
+    padding-left: 1.4rem;
+    border-left: 2px solid var(--color-gold-500);
+    font-family: var(--font-head);
+    font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+    line-height: 1.35;
+    color: var(--color-ink);
+  }
+
+  .vx-princ {
+    background: var(--color-bone);
+  }
+  .vx-princ__inner {
+    display: grid;
+    gap: 3rem;
+    align-items: start;
+  }
+  .vx-princ__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem;
+  }
+  .vx-princ__list li {
+    display: grid;
+    gap: 0.4rem;
+    padding-left: 1.5rem;
+    border-left: 1px solid color-mix(in srgb, var(--color-gold-700) 40%, transparent);
+  }
+  .vx-princ__k {
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-gold-900);
+  }
+  .vx-princ__v {
+    color: var(--color-slate);
+    line-height: 1.65;
+  }
+
+  .vx-serve {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-midnight-900);
+  }
+  .vx-serve__inner {
+    position: relative;
+    z-index: 1;
+  }
+  .vx-serve__title {
+    margin: 1.25rem 0 0;
+  }
+  .vx-serve__text {
+    margin: 1.5rem 0 0;
+    color: color-mix(in srgb, var(--color-ivory) 80%, transparent);
+    line-height: 1.8;
+  }
+  .vx-serve__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+
+  .vx-team {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .vx-team__foot {
+    display: flex;
+    justify-content: center;
+    margin-top: 2.5rem;
+  }
+
+  @media (min-width: 900px) {
+    .vx-princ__inner {
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 4rem;
+    }
+  }
+  @media (min-width: 1040px) {
+    .vx-team {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

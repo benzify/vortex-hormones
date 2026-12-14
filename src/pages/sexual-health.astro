@@ -1,0 +1,220 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CareProcess from '../components/CareProcess.astro';
+import CTA from '../components/CTA.astro';
+import { site } from '../data/site';
+
+const breadcrumb = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+    { '@type': 'ListItem', position: 2, name: 'Sexual Health', item: `${site.url}/sexual-health` },
+  ],
+};
+
+const contributors = [
+  {
+    k: 'Vascular and cardiac health',
+    v: 'Changes in erectile function in particular can be an early signal of cardiovascular disease. This is one of the reasons evaluation matters rather than a same-day prescription.',
+  },
+  {
+    k: 'Hormonal factors',
+    v: 'Testosterone, estradiol, thyroid and prolactin can all play a role, in both men and women.',
+  },
+  {
+    k: 'Medications',
+    v: 'A number of very common prescriptions affect desire or function. Sometimes the fix starts there.',
+  },
+  {
+    k: 'Metabolic health',
+    v: 'Diabetes, insulin resistance and lipid abnormalities all have well-established links.',
+  },
+  {
+    k: 'Sleep, stress and mood',
+    v: 'These are genuine physiological contributors, and they are frequently the largest ones.',
+  },
+  {
+    k: 'Relationship and psychological factors',
+    v: 'Worth discussing openly, and sometimes worth a referral to someone who specialises in it.',
+  },
+];
+---
+
+<Base
+  title="Sexual Health Evaluation for Men & Women in Cumming, GA | Vortex Hormones"
+  description="Confidential sexual health evaluation for men and women in Cumming, GA. Testing to identify contributing factors, with clinician-directed treatment when appropriate."
+  path="/sexual-health"
+  schema={[breadcrumb]}
+>
+  <PageHero
+    video="sexual-health"
+    eyebrow="Sexual health"
+    title="A confidential conversation,"
+    accent="then an actual evaluation."
+    lead="Changes in desire, function or comfort can have hormonal, vascular, medication-related or psychological contributors. Finding out which is the point of the visit."
+  >
+    <div class="vx-phero__actions">
+      <a class="vx-btn vx-btn--gold" href={site.cta.primary.href}>Book a Consultation</a>
+      <a class="vx-btn vx-btn--ghost" href={site.phone.href}>Call {site.phone.display}</a>
+    </div>
+  </PageHero>
+
+  <section class="vx-section-tight vx-sintro">
+    <div class="vx-narrow">
+      <p class="vx-sintro__text">
+        This is one of the most common reasons patients contact us, and one of the least comfortable
+        to bring up. It should not be. Sexual function is a health topic like any other, and it is
+        frequently the first place a broader medical problem shows itself.
+      </p>
+      <p class="vx-sintro__note">
+        Vortex treats men and women. Evaluation is confidential, and nothing is prescribed before a
+        clinician has assessed you.
+      </p>
+    </div>
+  </section>
+
+  <section class="vx-section vx-contrib" id="contributors" aria-labelledby="contrib-title">
+    <div class="vx-container vx-contrib__inner">
+      <div>
+        <SectionHeading id="contrib-title"
+          eyebrow="What we look at"
+          title="Rarely just one thing."
+          lead="Treating the symptom without identifying the cause is how real problems get missed."
+        />
+      </div>
+
+      <ul class="vx-contrib__list">
+        {
+          contributors.map((c, i) => (
+            <li data-reveal style={`--reveal-delay:${i * 60}ms`}>
+              <span class="vx-contrib__k">{c.k}</span>
+              <span class="vx-contrib__v">{c.v}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="vx-section on-dark vx-streat" id="treatment" aria-labelledby="streat-title">
+    <div class="vx-aura" aria-hidden="true"></div>
+    <div class="vx-narrow vx-streat__inner">
+      <p class="vx-eyebrow">Treatment</p>
+      <h2 class="vx-h2 vx-streat__title" id="streat-title">Options, discussed openly.</h2>
+      <p class="vx-streat__text">
+        Depending on what evaluation finds, treatment may involve addressing an underlying medical
+        contributor, adjusting an existing medication, hormone therapy where clinically appropriate,
+        or a prescription treatment directed at the symptom itself. Some patients are better served
+        by a referral, and we will say so.
+      </p>
+      <p class="vx-streat__text">
+        Prescription therapies including PT-141 (bremelanotide) may be considered following medical
+        evaluation. Approved indications, formulations and appropriate use differ between patients,
+        and suitability should always be determined by a qualified medical professional. Individual
+        results vary.
+      </p>
+      <div class="vx-streat__actions">
+        <a class="vx-btn vx-btn--gold" href={site.cta.primary.href}>Book a Consultation</a>
+        <a class="vx-btn vx-btn--ghost" href="/peptides#pt-141">About PT-141</a>
+      </div>
+    </div>
+  </section>
+
+  <CareProcess />
+  <CTA
+    eyebrow="Sexual health"
+    title="It's worth getting checked."
+    body="Book a confidential consultation. The evaluation is straightforward and the conversation is a normal medical one."
+  />
+</Base>
+
+<style>
+  .vx-phero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+  .vx-sintro__text {
+    margin: 0;
+    font-size: clamp(1.15rem, 1.2vw + 0.95rem, 1.4rem);
+    line-height: 1.7;
+    color: var(--color-slate);
+  }
+  .vx-sintro__note {
+    margin: 1.75rem 0 0;
+    padding-left: 1.25rem;
+    border-left: 3px solid var(--color-gold-500);
+    font-family: var(--font-ui);
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: var(--color-slate);
+  }
+
+  .vx-contrib {
+    background: var(--color-bone);
+  }
+  .vx-contrib__inner {
+    display: grid;
+    gap: 3rem;
+    align-items: start;
+  }
+  .vx-contrib__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.4rem;
+  }
+  .vx-contrib__list li {
+    display: grid;
+    gap: 0.4rem;
+    padding-left: 1.5rem;
+    border-left: 1px solid color-mix(in srgb, var(--color-gold-700) 40%, transparent);
+  }
+  .vx-contrib__k {
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-gold-900);
+  }
+  .vx-contrib__v {
+    color: var(--color-slate);
+    line-height: 1.65;
+  }
+
+  .vx-streat {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-midnight-900);
+  }
+  .vx-streat__inner {
+    position: relative;
+    z-index: 1;
+  }
+  .vx-streat__title {
+    margin: 1.25rem 0 0;
+  }
+  .vx-streat__text {
+    margin: 1.5rem 0 0;
+    color: color-mix(in srgb, var(--color-ivory) 80%, transparent);
+    line-height: 1.8;
+  }
+  .vx-streat__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+
+  @media (min-width: 900px) {
+    .vx-contrib__inner {
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 4rem;
+    }
+  }
+</style>

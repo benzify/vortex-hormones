@@ -1,0 +1,97 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { careSteps } from '../data/treatments';
+---
+
+<section class="vx-section vx-process" id="how-it-works" aria-labelledby="process-title">
+  <div class="vx-container">
+    <SectionHeading id="process-title"
+      eyebrow="How treatment works"
+      title="Six steps, and none of them are guesswork."
+      lead="Every patient follows the same clinical path. What changes is what the data says about you."
+      align="center"
+    />
+
+    <ol class="vx-process__list">
+      {
+        careSteps.map((step, i) => (
+          <li class="vx-step" data-reveal style={`--reveal-delay:${i * 70}ms`}>
+            <div class="vx-step__marker" aria-hidden="true">
+              <span class="vx-step__n">{step.n}</span>
+            </div>
+            <h3 class="vx-step__title">
+              <span class="sr-only">Step {step.n} — </span>
+              {step.title}
+            </h3>
+            <p class="vx-step__body">{step.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .vx-process {
+    background: linear-gradient(180deg, var(--color-paper), var(--color-bone) 140%);
+  }
+  .vx-process__list {
+    list-style: none;
+    margin: 3.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 2rem;
+    counter-reset: step;
+  }
+
+  .vx-step {
+    position: relative;
+    display: grid;
+    gap: 0.6rem;
+    align-content: start;
+    padding-top: 1.75rem;
+    border-top: 1px solid color-mix(in srgb, var(--color-ink) 14%, transparent);
+  }
+  .vx-step__marker {
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 3.25rem;
+    height: 2px;
+    background: var(--color-gold-500);
+  }
+  .vx-step__n {
+    position: absolute;
+    top: 0.85rem;
+    left: 0;
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--color-gold-900);
+  }
+  .vx-step__title {
+    margin: 1.4rem 0 0;
+    font-size: 1.5rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+  .vx-step__body {
+    margin: 0;
+    color: var(--color-slate);
+    line-height: 1.65;
+  }
+
+  @media (min-width: 640px) {
+    .vx-process__list {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.25rem 2.5rem;
+    }
+  }
+  @media (min-width: 1040px) {
+    .vx-process__list {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
+    }
+  }
+</style>

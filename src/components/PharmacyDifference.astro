@@ -1,0 +1,247 @@
+---
+import { site } from '../data/site';
+import { pharmacyFlow } from '../data/treatments';
+---
+
+<section class="vx-pharm on-dark" aria-labelledby="pharmacy-title">
+  <div class="vx-aura" aria-hidden="true"></div>
+
+  <div class="vx-container vx-pharm__inner">
+    <div class="vx-pharm__head" data-reveal>
+      <p class="vx-eyebrow">The Vortex difference</p>
+      <h2 class="vx-pharm__title" id="pharmacy-title">
+        Your prescription<br />shouldn&rsquo;t be a <em>mystery.</em>
+      </h2>
+    </div>
+
+    <div class="vx-pharm__body">
+      <div class="vx-pharm__copy" data-reveal>
+        <p class="vx-lead">Where your medication comes from matters.</p>
+        <p>
+          Vortex provides physician-directed hormone care with pharmacy access at the same Cumming
+          location. Treatment begins with medical evaluation and laboratory data. When prescription
+          therapy is appropriate, patients have direct access to a licensed pharmacy rather than
+          relying on anonymous or questionable online sellers.
+        </p>
+        <p class="vx-pharm__pull">
+          Clinical oversight doesn&rsquo;t stop when the prescription is written.
+        </p>
+        <div class="vx-pharm__actions">
+          <a class="vx-btn vx-btn--gold" href="/our-pharmacy">See how it works</a>
+          <a class="vx-btn vx-btn--ghost" href={site.cta.primary.href}>Book a Consultation</a>
+        </div>
+      </div>
+
+      <ul class="vx-pharm__points" data-reveal>
+        <li>
+          <span class="vx-pharm__point-k">One roof</span>
+          <span class="vx-pharm__point-v"
+            >Physician-directed care with pharmacy access at the same address in Cumming.</span
+          >
+        </li>
+        <li>
+          <span class="vx-pharm__point-k">A known source</span>
+          <span class="vx-pharm__point-v"
+            >Prescription medications dispensed through a licensed pharmacy — not mystery products
+            purchased from unverified online sources.</span
+          >
+        </li>
+        <li>
+          <span class="vx-pharm__point-k">A connected record</span>
+          <span class="vx-pharm__point-v"
+            >Your treatment, labs, medication plan and ongoing monitoring are coordinated around your
+            individual needs.</span
+          >
+        </li>
+        <li>
+          <span class="vx-pharm__point-k">A local team</span>
+          <span class="vx-pharm__point-v"
+            >People you can call, and an address you can drive to in {site.address.county}.</span
+          >
+        </li>
+      </ul>
+    </div>
+
+    <!-- ---------------- workflow ---------------- -->
+    <div class="vx-flow" data-reveal>
+      <h3 class="vx-flow__title">From evaluation to ongoing care</h3>
+      <ol class="vx-flow__list">
+        {
+          pharmacyFlow.map((step, i) => (
+            <li class="vx-flow__item" style={`--reveal-delay:${i * 80}ms`}>
+              <span class="vx-flow__n">{String(i + 1).padStart(2, '0')}</span>
+              <span class="vx-flow__label">{step}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <p class="vx-pharm__note">
+      Prescription medications should only be used under appropriate medical supervision. The FDA
+      does not approve or license pharmacies, and compounded preparations are not FDA-approved
+      products.
+    </p>
+  </div>
+</section>
+
+<style>
+  .vx-pharm {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(4.5rem, 9vw, 8rem);
+    background: var(--color-midnight-900);
+  }
+  .vx-pharm__inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .vx-pharm__title {
+    font-size: clamp(2.2rem, 5.2vw, 4rem);
+    margin: 1.5rem 0 0;
+    letter-spacing: 0.01em;
+  }
+  .vx-pharm__title em {
+    font-style: normal;
+    background: linear-gradient(100deg, var(--color-gold-200), var(--color-gold-500) 50%, var(--color-gold-700));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .vx-pharm__body {
+    display: grid;
+    gap: 3rem;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+  .vx-pharm__copy p {
+    color: color-mix(in srgb, var(--color-ivory) 82%, transparent);
+    margin-top: 1.1rem;
+  }
+  .vx-pharm__copy .vx-lead {
+    margin-top: 0;
+    color: var(--color-gold-200);
+    font-style: italic;
+  }
+  .vx-pharm__pull {
+    border-left: 2px solid var(--color-gold-500);
+    padding-left: 1.25rem;
+    font-family: var(--font-head);
+    font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+    line-height: 1.4;
+    color: var(--color-ivory) !important;
+  }
+  .vx-pharm__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .vx-pharm__points {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem;
+    align-content: start;
+  }
+  .vx-pharm__points li {
+    display: grid;
+    gap: 0.4rem;
+    padding-left: 1.5rem;
+    border-left: 1px solid color-mix(in srgb, var(--color-gold-400) 32%, transparent);
+  }
+  .vx-pharm__point-k {
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-gold-400);
+  }
+  .vx-pharm__point-v {
+    color: color-mix(in srgb, var(--color-ivory) 80%, transparent);
+    line-height: 1.6;
+  }
+
+  /* ---- workflow ---- */
+  .vx-flow {
+    margin-top: clamp(3.5rem, 7vw, 6rem);
+    padding-top: clamp(2.5rem, 5vw, 4rem);
+    border-top: 1px solid color-mix(in srgb, var(--color-gold-400) 22%, transparent);
+  }
+  .vx-flow__title {
+    font-size: 1.15rem;
+    font-family: var(--font-ui);
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-gold-400);
+    margin: 0 0 2rem;
+  }
+  .vx-flow__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+    counter-reset: flow;
+  }
+  .vx-flow__item {
+    position: relative;
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+    padding: 1.25rem 1.15rem;
+    border: 1px solid color-mix(in srgb, var(--color-gold-400) 22%, transparent);
+    border-radius: var(--vx-radius);
+    background: color-mix(in srgb, var(--color-midnight-700) 70%, transparent);
+    transition: border-color var(--vx-dur) var(--vx-ease), background var(--vx-dur) var(--vx-ease);
+  }
+  .vx-flow__item:hover {
+    border-color: color-mix(in srgb, var(--color-gold-400) 60%, transparent);
+    background: var(--color-midnight-700);
+  }
+  .vx-flow__n {
+    font-family: var(--font-ui);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--color-gold-500);
+  }
+  .vx-flow__label {
+    font-family: var(--font-head);
+    font-size: 1.02rem;
+    line-height: 1.25;
+    color: var(--color-ivory);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .vx-pharm__note {
+    margin-top: 2.5rem;
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    line-height: 1.65;
+    color: color-mix(in srgb, var(--color-ivory) 58%, transparent);
+    max-width: 86ch;
+  }
+
+  @media (min-width: 900px) {
+    .vx-pharm__body {
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 4rem;
+    }
+    .vx-flow__list {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+  }
+  @media (min-width: 1180px) {
+    .vx-flow__list {
+      grid-template-columns: repeat(6, 1fr);
+    }
+  }
+</style>

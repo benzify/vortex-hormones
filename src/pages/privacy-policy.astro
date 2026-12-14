@@ -1,0 +1,103 @@
+---
+import Prose from '../layouts/Prose.astro';
+import { site } from '../data/site';
+
+/*
+ * TODO_LEGAL_REVIEW — this policy is a reasonable, accurate starting point
+ * written to match what the site actually does. It has NOT been reviewed by
+ * a healthcare attorney. Have counsel review before relying on it, and
+ * update it whenever analytics, advertising or a patient portal is added.
+ */
+---
+
+<Prose
+  title="Privacy Policy | Vortex Hormones"
+  description="How Vortex Hormones collects, uses and protects information submitted through vortexhormones.com."
+  path="/privacy-policy"
+  heading="Privacy Policy"
+  lead="What this website collects, what it does not, and how that information is used."
+  updated="August 2026"
+>
+  <p class="vx-prose__note">
+    This policy covers <strong>this website only</strong>. Information you share during a clinical
+    visit is protected health information handled under our HIPAA privacy practices, which are
+    provided to you separately as a patient.
+  </p>
+
+  <h2>What this website collects</h2>
+  <p>
+    If you complete the consultation request form, we collect the details you enter: your first and
+    last name, phone number, email address, preferred contact method, and optionally the service you
+    are interested in. We use that information for one purpose — to contact you about scheduling.
+  </p>
+  <p>
+    Our web host also processes standard technical information that every website receives, such as
+    your IP address, browser type and the pages you requested. This is used for security and to keep
+    the site running.
+  </p>
+
+  <h2>What this website does not collect</h2>
+  <p>
+    The forms on this site deliberately do not ask for diagnoses, medications, medical history,
+    symptom details, laboratory results, Social Security numbers or insurance information. Please do
+    not submit that information through this website. Clinical information is collected during your
+    consultation on an appropriate platform.
+  </p>
+
+  <h2>How information is used</h2>
+  <ul>
+    <li>To respond to your consultation request and schedule an appointment.</li>
+    <li>To answer a question you have asked us.</li>
+    <li>To keep the website secure and functioning.</li>
+  </ul>
+  <p>
+    We do not sell your information. We do not share it with third parties for their own marketing
+    purposes.
+  </p>
+
+  <h2>Cookies and analytics</h2>
+  <p>
+    This website does not currently use advertising cookies or third-party behavioural tracking. If
+    analytics or advertising tools are added in future, this policy will be updated first, and any
+    such tools will be configured with appropriate restrictions given the health-related nature of
+    this site.
+  </p>
+  <p>
+    Pages on this site embed a Google Maps frame so you can see our location. Google may set cookies
+    and receive information when that map loads. That processing is governed by Google&rsquo;s own
+    privacy policy.
+  </p>
+
+  <h2>Data retention</h2>
+  <p>
+    Consultation requests are retained only as long as needed to respond to you and to maintain
+    ordinary business records.
+  </p>
+
+  <h2>Your choices</h2>
+  <p>
+    You can ask us to correct or delete the contact information you submitted through this website by
+    calling <a href={site.phone.href}>{site.phone.display}</a>. If you become a patient, additional
+    rights apply to your health information under HIPAA and are described in our Notice of Privacy
+    Practices.
+  </p>
+
+  <h2>Children</h2>
+  <p>
+    This website is intended for adults. We do not knowingly collect information from children under
+    18 through this site.
+  </p>
+
+  <h2>Changes to this policy</h2>
+  <p>
+    We may update this policy from time to time. The date at the top reflects the most recent
+    revision.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    Questions about this policy can be directed to Vortex Hormones, {site.address.street},{' '}
+    {site.address.city}, {site.address.region} {site.address.postal}, or by phone at{' '}
+    <a href={site.phone.href}>{site.phone.display}</a>.
+  </p>
+</Prose>

@@ -60,10 +60,18 @@ const year = new Date().getFullYear();
     <hr class="vx-rule vx-footer__rule" />
     <div class="vx-footer__legal">
       <p class="vx-footer__disclaimer">{medicalDisclaimer}</p>
-      <p class="vx-footer__copy">
-        &copy; {year} {site.name}. All rights reserved. Serving Cumming, {site.address.county} and
-        North Georgia.
-      </p>
+      <div class="vx-footer__bottom">
+        <p class="vx-footer__copy">
+          &copy; {year} {site.name}. All rights reserved. Serving Cumming, {site.address.county} and
+          North Georgia.
+        </p>
+        <p class="vx-footer__credit">
+          {site.credit.prefix}{' '}
+          <a href={site.credit.href} target="_blank" rel="noopener">
+            {site.credit.label}<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </p>
+      </div>
     </div>
   </div>
 </footer>
@@ -159,12 +167,30 @@ const year = new Date().getFullYear();
     gap: 1rem;
   }
   .vx-footer__disclaimer,
-  .vx-footer__copy {
+  .vx-footer__copy,
+  .vx-footer__credit {
     font-family: var(--font-ui);
     font-size: 0.78rem;
     line-height: 1.65;
     color: color-mix(in srgb, var(--color-ivory) 62%, transparent);
     max-width: 90ch;
+  }
+  .vx-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 2rem;
+  }
+  .vx-footer__credit a {
+    color: var(--color-gold-400);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--color-gold-400) 40%, transparent);
+    text-underline-offset: 3px;
+    transition: text-decoration-color var(--vx-dur) var(--vx-ease);
+  }
+  .vx-footer__credit a:hover {
+    text-decoration-color: currentColor;
   }
 
   @media (min-width: 900px) {

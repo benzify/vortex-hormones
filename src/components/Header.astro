@@ -8,8 +8,11 @@ const isActive = (href: string) => {
   return clean === '/' ? current === '/' : current === clean || current.startsWith(clean + '/');
 };
 
-// "Home" is the logo on desktop; drop it from the horizontal bar.
-const barNav = primaryNav.filter((i) => i.href !== '/');
+// "Home" is the logo on desktop; drop it from the horizontal bar. Also drop
+// any item already reachable from a dropdown, so the bar fits on laptops.
+// The mobile menu still renders the full primaryNav.
+const dropdownHrefs = new Set(primaryNav.flatMap((i) => i.children?.map((c) => c.href) ?? []));
+const barNav = primaryNav.filter((i) => i.href !== '/' && !dropdownHrefs.has(i.href));
 ---
 
 <header class="vx-header" id="site-header" data-header>
@@ -100,7 +103,15 @@ const barNav = primaryNav.filter((i) => i.href !== '/');
 </header>
 
 <!-- ------------------------------------------------ mobile menu ---- -->
-<div class="vx-mobile on-dark" id="mobile-menu" data-mobile hidden>
+<div
+  class="vx-mobile on-dark"
+  id="mobile-menu"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Site menu"
+  data-mobile
+  hidden
+>
   <div class="vx-mobile__head vx-container">
     <a href="/" class="vx-mobile__brand" aria-label="Vortex Hormones — home">
       <Logo size={30} />
@@ -399,6 +410,12 @@ const barNav = primaryNav.filter((i) => i.href !== '/');
       display: none;
     }
   }
+  /* Narrow desktops: the full bar plus phone doesn't fit; the Book button wins. */
+  @media (min-width: 1180px) and (max-width: 1359px) {
+    .vx-header__phone {
+      display: none;
+    }
+  }
 
   /* ---- mobile panel ---- */
   .vx-mobile {
@@ -538,6 +555,9 @@ const barNav = primaryNav.filter((i) => i.href !== '/');
     if (!btn || !panel) return;
 
     let closeTimer = 0;
+    // True when hover opened the menu. The click that usually follows the
+    // hover should keep it open, not toggle it shut.
+    let hoverOpened = false;
 
     const open = () => {
       closeAll(drop);
@@ -545,13 +565,19 @@ const barNav = primaryNav.filter((i) => i.href !== '/');
       panel.removeAttribute('hidden');
     };
     const close = () => {
+      hoverOpened = false;
       btn.setAttribute('aria-expanded', 'false');
       panel.setAttribute('hidden', '');
     };
 
     btn.addEventListener('click', () => {
       clearTimeout(closeTimer);
-      btn.getAttribute('aria-expanded') === 'true' ? close() : open();
+      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+      if (isOpen && hoverOpened) {
+        hoverOpened = false;
+        return;
+      }
+      isOpen ? close() : open();
     });
 
     // Closing on a bare mouseleave makes these menus almost unusable: any
@@ -560,7 +586,10 @@ const barNav = primaryNav.filter((i) => i.href !== '/');
     // countdown the moment it comes back.
     drop.addEventListener('mouseenter', () => {
       clearTimeout(closeTimer);
-      open();
+      if (btn.getAttribute('aria-expanded') !== 'true') {
+        open();
+        hoverOpened = true;
+      }
     });
     drop.addEventListener('mouseleave', () => {
       clearTimeout(closeTimer);
@@ -581,14 +610,43 @@ const barNav = primaryNav.filter((i) => i.href !== '/');
   const mobile = document.querySelector<HTMLElement>('[data-mobile]');
   const closeBtn = mobile?.querySelector<HTMLButtonElement>('[data-close]');
 
+  // Everything behind the panel (skip link, header, main, footer) goes inert
+  // while the menu is open, so focus and screen readers stay inside it.
+  const setBackgroundInert = (inert: boolean) => {
+    Array.from(document.body.children).forEach((el) => {
+      if (el !== mobile) (el as HTMLElement).inert = inert;
+    });
+  };
+
   const setMenu = (open: boolean) => {
     if (!burger || !mobile) return;
     burger.setAttribute('aria-expanded', String(open));
     mobile.toggleAttribute('hidden', !open);
     document.body.style.overflow = open ? 'hidden' : '';
+    // Un-inert before focusing the burger: it lives inside the header.
+    setBackgroundInert(open);
     if (open) mobile.querySelector<HTMLElement>('a, button')?.focus();
     else burger.focus();
   };
+
+  // Wrap Tab / Shift+Tab within the panel. offsetParent filters out links
+  // inside collapsed <details>.
+  mobile?.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    const items = Array.from(
+      mobile.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), summary')
+    ).filter((el) => el.offsetParent !== null);
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
 
   burger?.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
   closeBtn?.addEventListener('click', () => setMenu(false));

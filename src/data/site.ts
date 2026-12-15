@@ -10,6 +10,13 @@ export const site = {
   url: 'https://vortexhormones.com',
   tagline: 'Physician-directed hormone optimization in Cumming, Georgia.',
 
+  /** Agency credit shown at the bottom of the footer. */
+  credit: {
+    prefix: 'Website managed by',
+    label: 'Benzify',
+    href: 'https://benzify.us/',
+  },
+
   phone: {
     display: '470-239-3974',
     href: 'tel:+14702393974',

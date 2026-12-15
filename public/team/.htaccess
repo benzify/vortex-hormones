@@ -1,0 +1,4 @@
+# Provider portraits: may be replaced under the same filename, so 30 days.
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=2592000"
+</IfModule>

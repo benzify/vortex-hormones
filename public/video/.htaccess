@@ -1,0 +1,5 @@
+# Hero videos and posters are content-addressed by filename (a new clip
+# means a new slug), so a long cache is safe. These are the heaviest files.
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=31536000, immutable"
+</IfModule>

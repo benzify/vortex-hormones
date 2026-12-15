@@ -255,6 +255,8 @@ import { categories } from '../data/treatments';
 </style>
 
 <script>
+  import { currentPage, getAttribution } from '../scripts/attribution';
+
   const form = document.querySelector<HTMLFormElement>('#lead-form');
   if (form) {
     const status = form.querySelector<HTMLElement>('[data-status]')!;
@@ -297,7 +299,13 @@ import { categories } from '../data/treatments';
         const res = await fetch(form.action, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+          // Contact fields plus how the visit arrived (page, referrer, UTM tags).
+          // The server keeps only an allowlist of these; see public/api/lead.php.
+          body: JSON.stringify({
+            ...Object.fromEntries(new FormData(form)),
+            ...getAttribution(),
+            pageUrl: currentPage(),
+          }),
         });
 
         if (res.ok) {

@@ -1,0 +1,13 @@
+# Dependencies and build output
+node_modules/
+dist/
+.astro/
+
+# OS / editor noise
+.DS_Store
+
+# Secrets. The lead relay config lives OUTSIDE the web root on the server
+# and is never committed (see README, "Lead delivery").
+.env*
+!.env.example
+vortex-config.php

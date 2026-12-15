@@ -34,11 +34,15 @@ src/
     Base.astro       <head>, SEO, JSON-LD, header/footer, reveal script
     Prose.astro      legal / long-form pages
   pages/         <- one file per route
-functions/
-  api/lead.js    <- Cloudflare Pages Function handling the contact form
+src/scripts/
+  attribution.ts <- visit source + phone-tap reporting (no cookies)
 public/
-  _headers       <- security + caching headers
+  .htaccess      <- clean URLs, redirects, security + cache headers (Hostinger)
+  api/lead.php   <- consultation form relay -> n8n
+  api/call.php   <- phone-tap relay -> n8n
   robots.txt
+functions/, wrangler.toml, public/_headers, scripts/deploy.sh
+                 <- Cloudflare Pages setup, kept for rollback only
 ```
 
 **Content changes go in `src/data/`.** Adding a treatment, editing a bio or
@@ -77,43 +81,80 @@ collect diagnoses, medications, medical history, symptom detail, lab results,
 SSNs or insurance details — this is a plain website form, not a HIPAA-grade
 intake platform.
 
-`functions/api/lead.js` reads only those fields and discards anything else in
-the payload. It **never reports success unless the lead was actually
-delivered**; if delivery is not configured it returns 503 and the form tells
-the patient to call instead of silently swallowing the enquiry.
+`public/api/lead.php` reads only those fields (plus page, referrer and UTM
+tags) and discards anything else in the payload. It **never reports success
+unless the lead was actually delivered**: n8n answers 200 only after the
+notification email is sent, and anything else makes the form tell the patient
+to call. If delivery is not configured it returns 503 for the same reason.
 
-### Wiring up lead delivery
+### Lead delivery
 
-The form is inert until these are set in the Cloudflare Pages project
-(Settings → Environment variables, as encrypted secrets):
+```
+browser -> /api/lead (PHP on Hostinger) -> n8n "Vortex Leads" workflow
+                                            -> email to the practice (full request)
+                                            -> Google Sheet lead log (NO service of interest)
+                                            -> CRM, if configured (NO service of interest)
+browser -> /api/call (tel: link taps)     -> n8n -> email + Sheet log
+```
 
-| Variable          | What it is                                    |
-| ----------------- | --------------------------------------------- |
-| `RESEND_API_KEY`  | API key from https://resend.com               |
-| `LEAD_TO_EMAIL`   | where consultation requests should land       |
-| `LEAD_FROM_EMAIL` | a verified sender on your Resend domain       |
+The service of interest goes in the email only: a name next to a treatment
+can be health information, so it is kept out of the Sheet and CRM.
 
-Until then, phone remains the working conversion path and the form says so.
+The n8n webhook URLs and tokens never reach the browser. They live in
+`vortex-config.php`, **one level above the web root** on the server (or at the
+path in the `VORTEX_CONFIG` environment variable). Create it in hPanel's File
+Manager; it is never committed:
+
+```php
+<?php
+return [
+    'form_webhook_url' => 'https://<n8n-host>/webhook/<form-path>',
+    'form_token'       => '<same value as formWebhookSecret in n8n>',
+    'call_webhook_url' => 'https://<n8n-host>/webhook/<call-path>',
+    'call_token'       => '<same value as callWebhookSecret in n8n>',
+    // Optional: extra origins allowed to post, e.g. Hostinger's temporary domain while testing.
+    'allowed_origins'  => [],
+];
+```
+
+Generate each token with `openssl rand -hex 24`. Until the file exists, the
+form says "please call" and phone taps are simply not reported.
 
 ## Deployment
 
-Cloudflare Pages, static output from `dist/`.
+Hostinger (Business plan), "Web app -> Deploy from Git" on this repository:
 
-```bash
-npm run build
-npx wrangler pages deploy dist --project-name vortex-hormones --branch main
-```
+| Setting          | Value           |
+| ---------------- | --------------- |
+| Node version     | 20.x or 22.x    |
+| Install command  | `npm ci`        |
+| Build command    | `npm run build` |
+| Output directory | `dist`          |
 
-`wrangler` must be authenticated first (`npx wrangler login`, or a
-`CLOUDFLARE_API_TOKEN` in the environment with **Cloudflare Pages: Edit** and
-**Account: Read**). **Never commit a token.** `.gitignore` already excludes
-`.env*` apart from `.env.example`.
+`public/.htaccess` is copied into `dist/` and provides what Cloudflare Pages
+did automatically: `/men` serves `men.html`, `/men/` and `/men.html` redirect
+to `/men`, `www` redirects to the apex, the custom 404 page, and the security
+and cache headers.
 
-The apex and `www` hostnames are attached to the Pages project as custom
-domains. `vortexhormones.com` already uses Cloudflare nameservers
-(`reese`/`fiona.ns.cloudflare.com`).
+After the first deploy, check on the temporary domain before touching
+DNS: `/men` loads, `/men/` redirects, an unknown URL shows the site's 404, and
+the form reaches n8n. If `/men` or PHP do not work under the web-app deploy,
+use a "PHP/HTML website" instead and upload `dist/` from a CI build.
+
+### DNS
+
+`vortexhormones.com` uses Cloudflare nameservers (`reese`/`fiona.ns.cloudflare.com`).
+Keep them. Point only the `@` and `www` records at Hostinger, and remove the
+domain from the old Cloudflare Pages project. Once Hostinger's SSL certificate
+is issued, set Cloudflare SSL/TLS to **Full (strict)**.
 
 Do not touch MX, SPF, DKIM or DMARC records, and do not change nameservers.
+
+### Cloudflare Pages (rollback only)
+
+`functions/`, `wrangler.toml`, `public/_headers` and `scripts/deploy.sh` are
+the previous Cloudflare Pages setup, kept so the site can move back. Hostinger
+ignores them. **Never commit a token.**
 
 ## Accessibility
 

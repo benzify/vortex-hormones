@@ -7,6 +7,7 @@ import CareProcess from '../components/CareProcess.astro';
 import CTA from '../components/CTA.astro';
 import { site } from '../data/site';
 import { providers } from '../data/providers';
+import { landingCareSteps } from '../data/treatments';
 
 const breadcrumb = {
   '@type': 'BreadcrumbList',
@@ -40,6 +41,7 @@ const providerSchema = providers.map((p) => ({
   description="Meet the Vortex Hormones clinical team — Kenneth Rice, MD and Bhavin Patel, PA — providing physician-directed hormone care in Cumming, Georgia."
   path="/our-physicians"
   schema={[breadcrumb, ...providerSchema]}
+  landing
 >
   <PageHero
     video="our-physicians"
@@ -80,20 +82,18 @@ const providerSchema = providers.map((p) => ({
       <p class="vx-eyebrow">How we practise</p>
       <h2 class="vx-h2 vx-phil__title" id="phil-title">Evaluate first. Then decide.</h2>
       <p class="vx-phil__text">
-        The pattern in this industry is familiar: a short online questionnaire, an automatic
-        prescription, a monthly shipment, and nobody looking at whether it is working. Vortex is
-        built the other way around. Treatment follows laboratory data and a clinician&rsquo;s
+        Vortex is built around evaluation. Care follows laboratory data and a clinician&rsquo;s
         evaluation, and follow-up testing is part of the plan rather than an upsell.
       </p>
       <p class="vx-phil__text">
-        Sometimes the honest answer is that hormone therapy is not what you need — that your symptoms
-        point somewhere else, or that treatment carries risks that outweigh the benefit for someone
-        with your history. You will hear that from us if it is true.
+        Sometimes the right plan is lifestyle changes and follow-up labs — your symptoms may point
+        somewhere else, or treatment may carry risks that outweigh the benefit for someone with your
+        history. You will hear that from us if it is true.
       </p>
     </div>
   </section>
 
-  <CareProcess />
+  <CareProcess steps={landingCareSteps} title="Five steps, and none of them are guesswork." />
   <CTA
     eyebrow="Meet your clinician"
     title="Book a consultation."

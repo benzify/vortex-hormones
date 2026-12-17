@@ -46,12 +46,12 @@ export const providers: Provider[] = [
     title: 'Emergency Medicine Physician',
     photo: '/team/kenneth-rice-md.jpg',
     photoAlt: 'Portrait of Kenneth Rice, MD, Emergency Medicine Physician at Vortex Hormones.',
-    bio: 'Kenneth Rice, MD is a board-certified emergency medicine physician with extensive experience across emergency medicine, urgent care, telehealth, medical weight management and hormone replacement therapy. His clinical background gives him a broad perspective on the relationship between metabolic health, hormones, symptoms and long-term wellness. Dr. Rice completed medical school at Eastern Virginia Medical School and residency training in emergency medicine through programs associated with Michigan State University and Butterworth/Corewell Health. At Vortex Hormones, he brings physician-led evaluation and ongoing medical oversight to individualized hormone and wellness programs.',
+    bio: 'Kenneth Rice, MD is a board-certified emergency medicine physician with extensive experience across emergency medicine, urgent care and hormone health. His clinical background gives him a broad perspective on the relationship between metabolic health, hormones, symptoms and long-term wellness. Dr. Rice completed medical school at Eastern Virginia Medical School and residency training in emergency medicine through programs associated with Michigan State University and Butterworth/Corewell Health. At Vortex Hormones, he brings physician-led evaluation and ongoing medical oversight to individualized hormone and wellness programs.',
     facts: [
       'Board-certified in emergency medicine',
       'Medical school — Eastern Virginia Medical School',
       'Emergency medicine residency — programs associated with Michigan State University and Butterworth/Corewell Health',
-      'Experience across emergency medicine, urgent care, telehealth, medical weight management and hormone replacement therapy',
+      'Experience across emergency medicine, urgent care and hormone health',
     ],
   },
   {

@@ -69,9 +69,20 @@ and anything that reads as bro-TRT or as a hospital brochure.
 
 **Add a treatment category** — append to `categories` in
 `src/data/treatments.ts` with an `audience` of `men`, `women` or `both`. The
-homepage tabs, the men/women pages and the contact form's service dropdown all
-pick it up automatically. If the `href` uses an anchor, make sure a section
-with that `id` exists on the target page.
+homepage tabs and the men/women pages pick it up automatically. If the `href`
+uses an anchor, make sure a section with that `id` exists on the target page.
+The contact form's service dropdown does *not* use categories; it uses
+`leadFormServices` in `src/data/site.ts` (see below).
+
+**Google Ads landing pages** — `/contact`, `/about` and `/our-physicians` are
+ad landing pages and sitelinks. They pass `landing` to `Base`, which gives them
+a practice-only header and footer and drops the therapy list from the clinic
+schema. Keep these three pages free of treatment and drug language (TRT,
+testosterone, peptides, compounded, prescription, pharmacy, dispense,
+telehealth, hormone replacement therapy, optimization, anti-aging, prices,
+guarantees), including meta tags, alt text, schema and anything shared with
+them (`providers.ts`, `landingCareSteps`, the landing nav and footer). Same
+content for every visitor: never vary by referrer or user agent.
 
 **Add a peptide** — append to `peptides` in `src/data/treatments.ts`. Set
 `fdaStatus` honestly and leave `verified: false` with a `TODO_` note until the

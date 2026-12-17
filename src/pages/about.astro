@@ -8,6 +8,7 @@ import CTA from '../components/CTA.astro';
 import LocationBlock from '../components/LocationBlock.astro';
 import { site } from '../data/site';
 import { providers } from '../data/providers';
+import { landingCareSteps } from '../data/treatments';
 
 const breadcrumb = {
   '@type': 'BreadcrumbList',
@@ -28,7 +29,7 @@ const principles = [
   },
   {
     k: 'Keep the loop closed',
-    v: 'Follow-up testing and clinician review are part of the plan. Clinical oversight does not stop when the prescription is written.',
+    v: 'Follow-up testing and clinician review are part of the plan. Your provider stays involved with follow-up visits and repeat labs.',
   },
   {
     k: 'Be reachable',
@@ -39,16 +40,17 @@ const principles = [
 
 <Base
   title="About Vortex Hormones | Hormone Clinic in Cumming, GA"
-  description="Vortex Hormones is a physician-directed hormone optimization practice in Cumming, Georgia, serving Forsyth County and North Georgia with lab-based evaluation and on-site pharmacy access."
+  description="Vortex Hormones is a physician-directed hormone health practice offering consultations, advanced laboratory testing and follow-up care in Cumming, GA, serving Forsyth County and North Georgia."
   path="/about"
   schema={[breadcrumb]}
+  landing
 >
   <PageHero
     video="about"
     eyebrow="About Vortex"
     title="A local practice,"
     accent="built the careful way."
-    lead="Vortex Hormones provides physician-directed hormone optimization, advanced laboratory testing and personalized treatment for men and women in Cumming, Georgia."
+    lead="Vortex Hormones provides physician-directed hormone health care, consultations, advanced laboratory testing and follow-up for men and women in Cumming, Georgia."
   >
     <div class="vx-phero__actions">
       <a class="vx-btn vx-btn--gold" href={site.cta.primary.href}>Book a Consultation</a>
@@ -59,18 +61,12 @@ const principles = [
   <section class="vx-section-tight vx-story">
     <div class="vx-narrow">
       <p class="vx-story__text">
-        Hormone care has become a crowded market. Much of it is delivered by companies that describe
-        themselves as technology platforms rather than clinics, where a short online form produces an
-        automatic prescription, a monthly shipment follows, and nobody ever checks whether it worked.
-      </p>
-      <p class="vx-story__text">
-        Vortex was built to work the other way. Treatment follows a medical evaluation and laboratory
-        data. When prescription therapy is appropriate, patients have access to a licensed pharmacy at
-        the same Cumming location. Follow-up testing and clinician monitoring are how the plan gets
-        adjusted over time.
+        Hormone care has become a crowded market. Vortex was built to be a local practice where care
+        follows a medical evaluation and laboratory data. Follow-up testing and clinician monitoring
+        are how the plan gets adjusted over time.
       </p>
       <p class="vx-story__pull">
-        Physician-directed care with pharmacy access under one roof.
+        Physician-directed care, from first consultation to follow-up.
       </p>
     </div>
   </section>
@@ -107,8 +103,8 @@ const principles = [
         Our practice is at {site.address.street} in {site.address.city}, and patients travel to us
         from across {site.address.county} and the surrounding North Georgia communities — Alpharetta,
         Johns Creek, Suwanee, Dawsonville, Milton and Gainesville among them. Being local is part of
-        the point: your labs, your prescription and your follow-up are all in one place, at an
-        address you can drive to.
+        the point: your consultation, labs and follow-up are all in one place, at an address you can
+        drive to.
       </p>
       <div class="vx-serve__actions">
         <a class="vx-btn vx-btn--gold" href={site.cta.primary.href}>Book a Consultation</a>
@@ -144,7 +140,7 @@ const principles = [
     </div>
   </section>
 
-  <CareProcess />
+  <CareProcess steps={landingCareSteps} title="Five steps, and none of them are guesswork." />
   <CTA />
   <LocationBlock />
 </Base>

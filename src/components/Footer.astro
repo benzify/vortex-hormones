@@ -1,6 +1,23 @@
 ---
 import Logo from './Logo.astro';
-import { site, footerNav, medicalDisclaimer } from '../data/site';
+import {
+  site,
+  footerNav,
+  medicalDisclaimer,
+  landingFooterNav,
+  landingTagline,
+  landingDisclaimer,
+} from '../data/site';
+
+export interface Props {
+  /** "landing": no treatment links, for the Google Ads landing pages. */
+  variant?: 'default' | 'landing';
+}
+
+const { variant = 'default' } = Astro.props;
+const isLanding = variant === 'landing';
+const nav = isLanding ? landingFooterNav : footerNav;
+const disclaimer = isLanding ? landingDisclaimer : medicalDisclaimer;
 
 const year = new Date().getFullYear();
 ---
@@ -10,8 +27,11 @@ const year = new Date().getFullYear();
     <div class="vx-footer__brand">
       <Logo size={38} />
       <p class="vx-footer__tag">
-        Physician-directed hormone optimization, advanced laboratory testing and personalized
-        treatment for men and women in Cumming, Georgia.
+        {
+          isLanding
+            ? landingTagline
+            : 'Physician-directed hormone optimization, advanced laboratory testing and personalized treatment for men and women in Cumming, Georgia.'
+        }
       </p>
 
       <address class="vx-footer__nap">
@@ -35,22 +55,26 @@ const year = new Date().getFullYear();
     </div>
 
     <nav class="vx-footer__cols" aria-label="Footer">
-      <div class="vx-footer__col">
-        <h2 class="vx-footer__heading">Care</h2>
-        <ul>
-          {footerNav.care.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
-        </ul>
-      </div>
+      {
+        !isLanding && (
+          <div class="vx-footer__col">
+            <h2 class="vx-footer__heading">Care</h2>
+            <ul>
+              {footerNav.care.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+            </ul>
+          </div>
+        )
+      }
       <div class="vx-footer__col">
         <h2 class="vx-footer__heading">Practice</h2>
         <ul>
-          {footerNav.practice.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          {nav.practice.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
         </ul>
       </div>
       <div class="vx-footer__col">
         <h2 class="vx-footer__heading">Legal</h2>
         <ul>
-          {footerNav.legal.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          {nav.legal.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
         </ul>
       </div>
     </nav>
@@ -59,7 +83,7 @@ const year = new Date().getFullYear();
   <div class="vx-container">
     <hr class="vx-rule vx-footer__rule" />
     <div class="vx-footer__legal">
-      <p class="vx-footer__disclaimer">{medicalDisclaimer}</p>
+      <p class="vx-footer__disclaimer">{disclaimer}</p>
       <div class="vx-footer__bottom">
         <p class="vx-footer__copy">
           &copy; {year} {site.name}. All rights reserved. Serving Cumming, {site.address.county} and

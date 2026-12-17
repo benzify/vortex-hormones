@@ -25,6 +25,7 @@ const contactSchema = {
   description="Book a hormone consultation at Vortex Hormones, 907 Buford Rd #600, Cumming, GA 30041. Call 470-239-3974 or request a call back."
   path="/contact"
   schema={[breadcrumb, contactSchema]}
+  landing
 >
   <PageHero
     eyebrow="Contact"
@@ -69,7 +70,10 @@ const contactSchema = {
             {site.address.street}<br />
             {site.address.city}, {site.address.region} {site.address.postal}
           </address>
-          <p class="vx-side__note">Serving {site.address.county} and North Georgia.</p>
+          <p class="vx-side__note">
+            Physician-directed hormone evaluations and lab testing in Cumming, Georgia. Serving
+            {site.address.county} and North Georgia.
+          </p>
           <a
             class="vx-btn vx-btn--ghost vx-btn--sm"
             href={site.address.directionsUrl}

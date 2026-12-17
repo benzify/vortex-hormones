@@ -286,6 +286,22 @@ export const careSteps = [
   },
 ];
 
+/**
+ * Care steps for the Google Ads landing pages (/about, /our-physicians).
+ * No prescription or dispensing step: ends at a plan and follow-up.
+ */
+export const landingCareSteps = [
+  careSteps[0],
+  careSteps[1],
+  careSteps[2],
+  {
+    n: '04',
+    title: 'Plan',
+    body: 'Your provider reviews your results with you and builds a personalized plan around your medical needs and goals.',
+  },
+  { ...careSteps[5], n: '05' },
+];
+
 /** Compact workflow used in the pharmacy differentiator section. */
 export const pharmacyFlow = [
   'Test',

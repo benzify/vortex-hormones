@@ -119,9 +119,52 @@ export const footerNav = {
   ],
 };
 
+/**
+ * Simplified navigation for the Google Ads landing pages (/contact, /about,
+ * /our-physicians). These pages are used as ad landing pages and sitelinks,
+ * so they link only to practice pages, never to treatment pages. Every
+ * visitor sees the same thing; this is not conditional on the referrer.
+ */
+export const landingNav: NavItem[] = [
+  { label: 'Home', href: '/' },
+  { label: 'Our Physicians', href: '/our-physicians' },
+  { label: 'About', href: '/about' },
+  { label: 'Contact', href: '/contact' },
+];
+
+export const landingFooterNav = {
+  practice: [
+    { label: 'Our Physicians', href: '/our-physicians' },
+    { label: 'About Vortex', href: '/about' },
+    { label: 'Contact', href: '/contact' },
+  ],
+  legal: [
+    { label: 'Privacy Policy', href: '/privacy-policy' },
+    { label: 'Terms of Use', href: '/terms' },
+    { label: 'Accessibility', href: '/accessibility' },
+  ],
+};
+
+/** Footer description and clinic schema description on the landing pages. */
+export const landingTagline =
+  'Physician-directed hormone health care, evaluations and laboratory testing for men and women in Cumming, Georgia.';
+
+/** Options for the contact form's "Which service" dropdown. */
+export const leadFormServices = [
+  "Men's hormone evaluation",
+  "Women's hormone evaluation",
+  'Lab testing and results review',
+  'Follow-up visit',
+];
+
 /** The site-wide medical disclaimer. Rendered in the footer on every page. */
 export const medicalDisclaimer =
   'Information on this website is provided for general educational purposes and is not a substitute for professional medical advice, diagnosis or treatment. Treatment recommendations are individualized following evaluation by a qualified healthcare professional. Prescription medications require medical evaluation and may not be appropriate for every patient. Individual results vary.';
+
+/** Footer disclaimer on the landing pages. */
+export const landingDisclaimer =
+  'Information on this website is provided for general educational purposes and is not a substitute for professional medical advice, diagnosis or treatment. Treatment recommendations are individualized following evaluation by a qualified healthcare professional. Every patient starts with a consultation and lab testing. Care plans are decided only after a medical evaluation. Individual results vary.';
+
 
 /**
  * Master switch for the hero background videos.
@@ -139,9 +182,8 @@ export const heroVideosEnabled = false;
 /**
  * Promotional offer badge in the homepage hero. Set to `null` to remove it.
  *
- * This is the one price published anywhere on the site, and it is here
- * because the practice supplied it. If it changes, change it here — nothing
- * else hard-codes a figure.
+ * Removed for Google Ads healthcare policy: the site publishes no prices.
+ * If an offer is restored, it is the only place a figure may be set.
  */
 export const heroOffer: {
   /** Qualifier above the figure. Keep it — a bare price reads as the price
@@ -151,13 +193,7 @@ export const heroOffer: {
   cadence: string;
   label: string;
   href: string;
-} | null = {
-  prefix: 'Starting at',
-  amount: '$99',
-  cadence: '/ Month',
-  label: 'TRT Treatments',
-  href: '/contact',
-};
+} | null = null;
 
 /** Trust markers shown directly beneath the homepage hero. */
 export const trustMarkers = [

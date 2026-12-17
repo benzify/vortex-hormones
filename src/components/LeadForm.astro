@@ -7,8 +7,7 @@
  * details. It is a request-a-call form, not an intake form. Clinical
  * information is collected later on an appropriate platform.
  */
-import { site } from '../data/site';
-import { categories } from '../data/treatments';
+import { site, leadFormServices } from '../data/site';
 ---
 
 <form class="vx-form" id="lead-form" method="post" action="/api/lead" novalidate>
@@ -88,7 +87,7 @@ import { categories } from '../data/treatments';
       <label for="service">Which service are you interested in? <span class="vx-field__opt">(optional)</span></label>
       <select id="service" name="service">
         <option value="">I&rsquo;m not sure yet</option>
-        {categories.map((c) => <option value={c.name}>{c.name}</option>)}
+        {leadFormServices.map((s) => <option value={s}>{s}</option>)}
       </select>
     </div>
   </div>

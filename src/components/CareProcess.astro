@@ -1,20 +1,27 @@
 ---
 import SectionHeading from './SectionHeading.astro';
 import { careSteps } from '../data/treatments';
+
+export interface Props {
+  steps?: { n: string; title: string; body: string }[];
+  title?: string;
+}
+
+const { steps = careSteps, title = 'Six steps, and none of them are guesswork.' } = Astro.props;
 ---
 
 <section class="vx-section vx-process" id="how-it-works" aria-labelledby="process-title">
   <div class="vx-container">
     <SectionHeading id="process-title"
       eyebrow="How treatment works"
-      title="Six steps, and none of them are guesswork."
+      title={title}
       lead="Every patient follows the same clinical path. What changes is what the data says about you."
       align="center"
     />
 
     <ol class="vx-process__list">
       {
-        careSteps.map((step, i) => (
+        steps.map((step, i) => (
           <li class="vx-step" data-reveal style={`--reveal-delay:${i * 70}ms`}>
             <div class="vx-step__marker" aria-hidden="true">
               <span class="vx-step__n">{step.n}</span>

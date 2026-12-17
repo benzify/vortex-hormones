@@ -1,6 +1,14 @@
 ---
 import Logo from './Logo.astro';
-import { site, primaryNav } from '../data/site';
+import { site, primaryNav, landingNav } from '../data/site';
+
+export interface Props {
+  /** "landing": simplified practice-only nav for the Google Ads landing pages. */
+  variant?: 'default' | 'landing';
+}
+
+const { variant = 'default' } = Astro.props;
+const isLanding = variant === 'landing';
 
 const current = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const isActive = (href: string) => {
@@ -11,11 +19,15 @@ const isActive = (href: string) => {
 // "Home" is the logo on desktop; drop it from the horizontal bar. Also drop
 // any item already reachable from a dropdown, so the bar fits on laptops.
 // The mobile menu still renders the full primaryNav.
+// The landing variant is short enough to show Home in the bar as well.
 const dropdownHrefs = new Set(primaryNav.flatMap((i) => i.children?.map((c) => c.href) ?? []));
-const barNav = primaryNav.filter((i) => i.href !== '/' && !dropdownHrefs.has(i.href));
+const barNav = isLanding
+  ? landingNav
+  : primaryNav.filter((i) => i.href !== '/' && !dropdownHrefs.has(i.href));
+const mobileNav = isLanding ? landingNav : primaryNav;
 ---
 
-<header class="vx-header" id="site-header" data-header>
+<header class={`vx-header${isLanding ? ' vx-header--landing' : ''}`} id="site-header" data-header>
   <div class="vx-header__inner vx-container">
     <a href="/" class="vx-header__brand" aria-label="Vortex Hormones — home">
       <Logo size={34} />
@@ -127,7 +139,7 @@ const barNav = primaryNav.filter((i) => i.href !== '/' && !dropdownHrefs.has(i.h
   <nav class="vx-mobile__nav vx-container" aria-label="Mobile">
     <ul class="vx-mobile__list">
       {
-        primaryNav.map((item) =>
+        mobileNav.map((item) =>
           item.children ? (
             <li class="vx-mobile__item">
               <details class="vx-mobile__details">
@@ -410,9 +422,10 @@ const barNav = primaryNav.filter((i) => i.href !== '/' && !dropdownHrefs.has(i.h
       display: none;
     }
   }
-  /* Narrow desktops: the full bar plus phone doesn't fit; the Book button wins. */
+  /* Narrow desktops: the full bar plus phone doesn't fit; the Book button wins.
+     The landing bar has four links, so the phone always fits there. */
   @media (min-width: 1180px) and (max-width: 1359px) {
-    .vx-header__phone {
+    .vx-header:not(.vx-header--landing) .vx-header__phone {
       display: none;
     }
   }

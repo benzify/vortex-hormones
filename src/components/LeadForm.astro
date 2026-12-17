@@ -7,10 +7,22 @@
  * details. It is a request-a-call form, not an intake form. Clinical
  * information is collected later on an appropriate platform.
  */
-import { site, leadFormServices } from '../data/site';
+import { site, leadFormServices, googleAds } from '../data/site';
+
+// Google Ads "Contact form submit" conversion target, or empty if no label yet.
+const conversionTarget = googleAds.formConversionLabel
+  ? `${googleAds.id}/${googleAds.formConversionLabel}`
+  : undefined;
 ---
 
-<form class="vx-form" id="lead-form" method="post" action="/api/lead" novalidate>
+<form
+  class="vx-form"
+  id="lead-form"
+  method="post"
+  action="/api/lead"
+  novalidate
+  data-conversion={conversionTarget}
+>
   <div class="vx-form__grid">
     <div class="vx-field">
       <label for="firstName">First name <span aria-hidden="true">*</span></label>
@@ -262,6 +274,33 @@ import { site, leadFormServices } from '../data/site';
     const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
     const PHONE = '470-239-3974';
 
+    // Google Ads conversion. Fires only after the server confirms the lead
+    // was delivered, at most once per submission, never on load or click.
+    // Nothing from the form is sent: only the conversion target. Skipped
+    // when there is no label yet, no gtag, or a Global Privacy Control signal.
+    const conversionTarget = form.dataset.conversion;
+    const gpc = (navigator as Navigator & { globalPrivacyControl?: boolean })
+      .globalPrivacyControl === true;
+    const goToThankYou = () => {
+      window.location.href = '/thank-you';
+    };
+    const reportConversionThenRedirect = () => {
+      const gtag = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
+      if (!conversionTarget || gpc || typeof gtag !== 'function') {
+        goToThankYou();
+        return;
+      }
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        goToThankYou();
+      };
+      // Don't strand the visitor if the tag is blocked or slow.
+      window.setTimeout(finish, 1500);
+      gtag('event', 'conversion', { send_to: conversionTarget, event_callback: finish });
+    };
+
     const setError = (input: HTMLInputElement, show: boolean) => {
       const err = document.getElementById(`${input.id}-err`);
       err?.toggleAttribute('hidden', !show);
@@ -308,7 +347,7 @@ import { site, leadFormServices } from '../data/site';
         });
 
         if (res.ok) {
-          window.location.href = '/thank-you';
+          reportConversionThenRedirect();
           return;
         }
         throw new Error(String(res.status));

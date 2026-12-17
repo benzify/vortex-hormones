@@ -120,6 +120,14 @@ return [
 Generate each token with `openssl rand -hex 24`. Until the file exists, the
 form says "please call" and phone taps are simply not reported.
 
+## Google Ads
+
+`/contact`, `/about`, `/our-physicians` and `/thank-you` are Google Ads
+landing pages with a simplified header and footer and restricted wording, and
+the site carries the Google Ads tag plus form and click-to-call conversions.
+See [docs/google-ads.md](docs/google-ads.md) for what changed, the go-live
+checklist and rollback.
+
 ## Deployment
 
 Hostinger (Business plan), "Web app -> Deploy from Git" on this repository:

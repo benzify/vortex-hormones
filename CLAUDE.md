@@ -84,6 +84,17 @@ guarantees), including meta tags, alt text, schema and anything shared with
 them (`providers.ts`, `landingCareSteps`, the landing nav and footer). Same
 content for every visitor: never vary by referrer or user agent.
 
+**Google Ads tracking** — the Google tag sits at the top of `<head>` in
+`layouts/Base.astro`, exactly as supplied. Conversion labels live in
+`googleAds` in `src/data/site.ts`; setting a label to `null` switches that
+conversion off. The form conversion fires only after `/api/lead` returns OK
+(`LeadForm.astro`); `/thank-you` fires nothing. Calls are a click conversion
+on tel: links (`src/scripts/ads.ts`), with no number swap and no
+`preventDefault`, so the dialer always opens. Both are skipped when the
+browser sends Global Privacy Control. Never send form values, enable enhanced
+conversions, or add remarketing. The privacy policy describes this setup, so
+change both together.
+
 **Add a peptide** — append to `peptides` in `src/data/treatments.ts`. Set
 `fdaStatus` honestly and leave `verified: false` with a `TODO_` note until the
 practice confirms they actually prescribe it.

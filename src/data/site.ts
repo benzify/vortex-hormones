@@ -165,6 +165,25 @@ export const medicalDisclaimer =
 export const landingDisclaimer =
   'Information on this website is provided for general educational purposes and is not a substitute for professional medical advice, diagnosis or treatment. Treatment recommendations are individualized following evaluation by a qualified healthcare professional. Every patient starts with a consultation and lab testing. Care plans are decided only after a medical evaluation. Individual results vary.';
 
+/**
+ * Google Ads conversion labels (the part of send_to after the account ID).
+ * Set a label to null to switch that conversion off. No form values or
+ * other personal data are ever sent with either.
+ *   form: "Contact form submit", fired only after a successful submit
+ *         (components/LeadForm.astro).
+ *   call: "Calls from website", a click conversion fired when a tel: link
+ *         for the practice number is clicked (scripts/ads.ts). There is no
+ *         forwarding-number swap.
+ */
+export const googleAds: {
+  id: string;
+  formConversionLabel: string | null;
+  callConversionLabel: string | null;
+} = {
+  id: 'AW-18628153114',
+  formConversionLabel: 'oCIuCNqxi84dEJqezLJF',
+  callConversionLabel: 'NTBmCN2xi84dEJqezLJF',
+};
 
 /**
  * Master switch for the hero background videos.

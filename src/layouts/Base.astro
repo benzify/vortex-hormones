@@ -33,6 +33,7 @@ const {
 } = Astro.props;
 const variant = landing ? 'landing' : 'default';
 
+
 const canonicalPath = path ?? (Astro.url.pathname.replace(/\/+$/, '') || '/');
 const canonical = new URL(canonicalPath, site.url).href;
 const ogImage = new URL('/og-vortex-hormones.png', site.url).href;
@@ -90,6 +91,12 @@ const graph = {
 <!doctype html>
 <html lang="en">
   <head>
+    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=AW-18628153114"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
@@ -137,7 +144,9 @@ const graph = {
 
     <script>
       import { initAttribution } from '../scripts/attribution';
+      import { initCallConversion } from '../scripts/ads';
       initAttribution();
+      initCallConversion();
 
       // Scroll reveal.
       //
